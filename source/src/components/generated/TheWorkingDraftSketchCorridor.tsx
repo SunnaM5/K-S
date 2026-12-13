@@ -388,6 +388,7 @@ function SketchCorridor({tv}:{tv:boolean}){
  },[tv])
  const focused=section??progress??'home'
  const step=destinations.indexOf(focused)+1
+ const [companyLead,companyTail]=t(copy.companies).split('BevHub')
  return <div className="js"><div className={'draft'+(away?' draft-away':'')+(leaving?' draft-leaving':'')} ref={stage} lang={lang} data-mode={tv?'tv':undefined} data-renderer={fallback?'directory':'canvas2d'} onKeyDown={remote}>
   <canvas className="draft-scene" ref={canvas} role="region" tabIndex={fallback?-1:0} aria-hidden={fallback||undefined} aria-label={t(copy.keyboard)} onPointerDown={mouseDown} onPointerMove={mouseMove} onPointerUp={mouseUp} onPointerCancel={mouseCancel} onLostPointerCapture={mouseCancel} onPointerLeave={()=>engine.current?.hover(null)} onKeyDown={event=>{
    if(tv)return
@@ -416,7 +417,7 @@ function SketchCorridor({tv}:{tv:boolean}){
    <div className="draft-rule" aria-hidden="true"/>
    <h1><span>{t(copy.first)}</span>{' '}<span>{t(copy.last)}</span></h1>
    <BrandMark className="kalka-signature" appearance="signature"/>
-   <p>{t(copy.role)}<small>{t(copy.companies)}</small></p>
+   <p>{t(copy.role)}<small>{companyLead}<a className="draft-company-link" href="/bevhub/">BevHub</a>{companyTail}</small></p>
    <button type="button" className="draft-enter" onClick={()=>enter(4.3)}>{t(copy.enter)}<Mark icon="down"/></button>
   </main>
 

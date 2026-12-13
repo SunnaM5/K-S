@@ -7,6 +7,8 @@
  --kalka-reading:680px
 }
 .draft-title p small{display:block;font-size:13px;line-height:1.5;margin-top:8px;color:var(--draft-muted)}
+.draft-company-link{color:inherit;text-decoration:none;pointer-events:auto}
+.draft-company-link:hover,.draft-company-link:focus-visible{text-decoration:underline}
 .draft-title{top:27%}
 .draft-mast nav{gap:20px}
 .kalka-language{display:flex;align-items:center;gap:0;flex:none}
