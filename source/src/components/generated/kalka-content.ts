@@ -37,6 +37,14 @@ export const copy={
  chapterProgress:['Прогресс по разделам','Bo‘limlar bo‘yicha jarayon','Section progress'],
  projectRoles:['Технологии, видимые в публичной версии проекта.','Loyihaning ochiq versiyasida aniqlangan texnologiyalar.','Technologies identified in the public build.']
 } as const satisfies Record<string,Label>
+export const homeSeo={
+ title:['Sunnat Kasimov — Full-Stack разработчик | S|K','Sunnat Kasimov — Full-Stack dasturchi | S|K','Sunnat Kasimov — Full-Stack Developer | S|K'],
+ description:[
+  'Портфолио Сунната Касимова, Full-Stack разработчика из Узбекистана. Бэкенд, веб-приложения, проекты, компания STAI и AI-направление BevHub.',
+  'O‘zbekistonlik Full-Stack dasturchi Sunnat Kasimov portfeli. Backend, veb-ilovalar, loyihalar, STAI va BevHub sun’iy intellekt yo‘nalishi.',
+  'Portfolio of Sunnat Kasimov, a full-stack developer from Uzbekistan. Explore backend and web projects, the software company STAI, and the BevHub AI initiative.'
+ ]
+} as const satisfies Record<string,Label>
 export const chapters={
  about:{title:['Обо мне','Men haqimda','About'],ink:'blue',intro:['Пишу серверную логику и создаю веб-приложения целиком, от модели данных до интерфейса.','Server mantiqini yozaman va veb-ilovalarni ma’lumotlar modelidan interfeysgacha yarataman.','I write backend logic and build web applications from the data model through to the interface.']},
  skills:{title:['Навыки','Ko‘nikmalar','Skills'],ink:'red',intro:['Откройте секцию стенда, чтобы изучить инструменты и задачи, для которых я их использую.','Asboblar va ular bilan bajaradigan vazifalarimni ko‘rish uchun stend bo‘limini oching.','Open any part of the exhibit to see the tools I use and the work they support.']},

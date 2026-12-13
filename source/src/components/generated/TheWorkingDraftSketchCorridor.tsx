@@ -5,7 +5,7 @@ import {mountDraft} from './draft-world'
 import type {Draft,Portal,PortalKind,PortalPosition} from './draft-world'
 import {PocketCard,savedLocale,saveLocale,useDevice} from './kalka-device'
 import {BrandIntro,BrandMark,brandCopy} from './sk-brand'
-import {chapters,copy,destinations,locales,projects,sections,tr} from './kalka-content'
+import {chapters,copy,destinations,homeSeo,locales,projects,sections,tr} from './kalka-content'
 import type {Destination,Locale} from './kalka-content'
 import workArt from '../../../assets/work.webp'
 import studioArt from '../../../assets/studio.webp'
@@ -307,10 +307,10 @@ function SketchCorridor({tv}:{tv:boolean}){
   document.documentElement.lang=lang
   const label=tr(lang,copy.name)
   const exhibit=section==='work'&&location.hash.includes('/')?projects[featured]:null
-  document.title=(exhibit?exhibit.name+' — ':section?tr(lang,chapters[section].title)+' — ':'')+'S|K — '+label
-  const description=exhibit?tr(lang,exhibit.desc):section?tr(lang,chapters[section].intro):tr(lang,copy.role)+'. '+tr(lang,copy.companies)
+  document.title=section?(exhibit?.name??tr(lang,chapters[section].title))+' — S|K — '+label:tr(lang,homeSeo.title)
+  const description=exhibit?tr(lang,exhibit.desc):section?tr(lang,chapters[section].intro):tr(lang,homeSeo.description)
   const ogLocale={ru:'ru_RU',uz:'uz_UZ',en:'en_US'}[lang]
-  for(const [attribute,key,value] of [['name','description',description],['property','og:title',document.title],['property','og:description',description],['property','og:locale',ogLocale]]){
+  for(const [attribute,key,value] of [['name','description',description],['property','og:title',document.title],['property','og:description',description],['property','og:locale',ogLocale],['name','twitter:title',document.title],['name','twitter:description',description]]){
    const query='meta['+attribute+'="'+key+'"]'
    const node=document.head.querySelector(query)??document.createElement('meta')
    node.setAttribute(attribute,key)

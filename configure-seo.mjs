@@ -1,4 +1,4 @@
-import {readFile,writeFile} from 'node:fs/promises'
+import {access,readFile,writeFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 
@@ -20,12 +20,22 @@ export async function configureSeo(directory,address){
  }
  if(site.pathname.endsWith('/index.html'))site.pathname=site.pathname.slice(0,-10)
  if(!site.pathname.endsWith('/'))site.pathname+='/'
- const canonical=escapeXml(site.href)
  const sitemap=new URL('sitemap.xml',site)
- const block='<!-- sk-public-url:start --><link rel="canonical" href="'+canonical+'"><meta property="og:url" content="'+canonical+'"><!-- sk-public-url:end -->'
- await writeFile(index,html.replace(marker,()=>block))
+ const pageFiles=[['',index]]
+ const bevHubPage=resolve(directory,'bevhub/index.html')
+ const hasBevHubPage=await access(bevHubPage).then(()=>true,error=>{if(error.code==='ENOENT')return false;throw error})
+ if(hasBevHubPage)pageFiles.push(['bevhub/',bevHubPage])
+ const urls=[]
+ for(const [route,file] of pageFiles){
+  const canonical=escapeXml(new URL(route,site).href)
+  const source=file===index?html:await readFile(file,'utf8')
+  if(!marker.test(source))throw new Error('The S|K metadata marker is missing from '+file)
+  const block='<!-- sk-public-url:start --><link rel="canonical" href="'+canonical+'"><meta property="og:url" content="'+canonical+'"><!-- sk-public-url:end -->'
+  await writeFile(file,source.replace(marker,()=>block))
+  urls.push('<url><loc>'+canonical+'</loc></url>')
+ }
  await writeFile(resolve(directory,'robots.txt'),robots+'Sitemap: '+sitemap.href+'\n')
- await writeFile(resolve(directory,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+canonical+'</loc></url></urlset>\n')
+ await writeFile(resolve(directory,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.join('\n')+'\n</urlset>\n')
  return ['robots.txt','sitemap.xml']
 }
 
