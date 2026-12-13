@@ -1,0 +1,5 @@
+S|K — Sunnat Kasimov
+Serve this directory over HTTP or HTTPS. Use the standalone HTML for direct file playback.
+Once the final HTTPS homepage URL is known, run node configure-seo.mjs <URL> in this directory before uploading.
+That command adds the canonical and Open Graph URLs and creates sitemap.xml. Use robots.txt at the hostname root.
+The sitemap lists the homepage because the room routes use in-page fragments.

@@ -1,0 +1,21 @@
+{
+  "name": "sk-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --skipLibCheck --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --noEmit --strict source/src/components/generated/TheWorkingDraftSketchCorridor.tsx source/src/assets.d.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "5.3.1",
+    "@fontsource-variable/roboto-condensed": "5.3.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.0",
+    "@types/react-dom": "19.2.0",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  }
+}

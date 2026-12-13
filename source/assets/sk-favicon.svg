@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <style>
+  .paper{fill:#f5f2e9}.letters{stroke:#242622}.divider{stroke:#2549cf}.proof{stroke:#ad3523}
+  @media(prefers-color-scheme:dark){.paper{fill:#242622}.letters{stroke:#f5f2e9}.divider{stroke:#91a6ff}.proof{stroke:#ff9d86}}
+ </style>
+ <rect class="paper" width="64" height="64" rx="10"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path class="letters" stroke-width="3.2" d="M24 19c-4-3.8-13-.7-14 4.1-1 4.2 5.3 6 9.5 8.6 6 4 1 12.8-6.1 12.8-3.3 0-5.5-1.1-7.3-2.9m33.3 2.9L41 17m15.8.1L40.4 32.2l14.5 13"/>
+  <path class="divider" stroke-width="1.9" d="M31.8 15l-1.7 32"/>
+  <path class="proof" stroke-width="1.25" d="m50.1 48.1 8-.6"/>
+ </g>
+</svg>

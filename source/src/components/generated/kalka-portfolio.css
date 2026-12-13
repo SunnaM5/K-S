@@ -1,0 +1,136 @@
+
+/* Hallmark · custom · new rooms follow S|K’s paper and graphite system. */
+/* Critique · Each room exposes its information on paper while its illustration occupies the spatial plane. */
+:root{
+ --kalka-green:#236960;--kalka-plum:#744a72;--kalka-ochre:#8b621c;--kalka-paper-shadow:#d9d0bf;
+ --kalka-room-wash:#f5f2e9ec;--kalka-edge:#f5f2e9eb;--kalka-room-clear:#f5f2e900;
+ --kalka-reading:680px
+}
+.draft-title p small{display:block;font-size:13px;line-height:1.5;margin-top:8px;color:var(--draft-muted)}
+.draft-title{top:27%}
+.draft-mast nav{gap:20px}
+.kalka-language{display:flex;align-items:center;gap:0;flex:none}
+.draft .kalka-language button{min-width:36px;min-height:44px;padding:0 4px;font-size:12px;font-weight:500}
+.kalka-language button[aria-pressed=true]{color:var(--draft-blue);text-decoration:underline;text-underline-offset:6px}
+.draft .kalka-language button:hover{color:var(--draft-blue)}
+.kalka-progress{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
+.kalka-progress i{width:25px;height:40px;display:grid;place-items:center}
+.kalka-progress i:before{content:'';height:2px;width:15px;background:var(--draft-rule-color);transform:rotate(-3deg)}
+.kalka-progress i[data-active=true]:before{background:var(--draft-blue);height:3px}
+.kalka-progress span{font-size:12px;min-width:78px;text-align:right;padding-left:8px}
+.draft .draft-portal:is(.draft-portal-skills,.draft-portal-contact):hover{background:var(--draft-red);color:var(--draft-white)}
+.draft .draft-portal:is(.draft-portal-about,.draft-portal-bevhub,.draft-portal-services):hover{background:var(--draft-blue);color:var(--draft-white)}
+.draft .draft-directory section{max-width:100%;overflow:auto}
+.draft .draft-directory .draft-list-item{min-height:45px}
+.draft .draft-list-item:hover{color:var(--draft-blue)}
+.draft .kalka-room{
+ --kalka-ink:var(--draft-blue);position:fixed;inset:0;width:100%;height:100svh;max-width:none;max-height:none;margin:0;border:0;
+ overflow-x:clip;overflow-y:auto;overscroll-behavior:contain;background:none;color:var(--draft-ink);user-select:text
+}
+.draft .kalka-room:is(.kalka-room-skills,.kalka-room-studio,.kalka-room-contact){--kalka-ink:var(--draft-red)}
+.draft .kalka-room::backdrop{background:transparent}
+.kalka-room-bar{
+ position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;z-index:3;
+ padding:8px var(--draft-gutter);min-height:65px;background:var(--draft-bar);border-bottom:1px solid var(--draft-rule-color)
+}
+.kalka-room-bar>button{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 8px 4px 0;font-size:14px;font-weight:500}
+.kalka-room-bar>button:hover{color:var(--kalka-ink)}
+.kalka-room-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1620px;margin:0 auto;padding:clamp(20px,6vh,68px) var(--draft-gutter) 40px;min-height:calc(100svh - 66px);background:linear-gradient(90deg,var(--kalka-edge),var(--kalka-room-wash) 41%,var(--kalka-room-clear) 62%)}
+.kalka-info{width:100%;max-width:var(--kalka-reading);min-width:0;animation:kalka-paper-rise 460ms var(--draft-ease) both}
+.kalka-info h2{font:900 clamp(61px,8.15vw,126px)/.88 var(--draft-display);letter-spacing:-.065em;margin:0;color:var(--kalka-ink)}
+.kalka-info h3,.kalka-info h4{font-weight:600;margin:0}
+.kalka-lede{color:var(--draft-muted);font-size:clamp(16px,1.55vw,21px);margin:20px 0 24px;max-width:51ch}
+.kalka-mobile-art{display:none;margin:0}
+.kalka-mobile-art img{width:100%;height:auto;max-width:640px;display:block;border:1px solid var(--draft-rule-color)}
+.kalka-journal{display:grid;gap:16px;max-width:530px}
+.kalka-journal section{border-top:1px solid var(--draft-rule-color);padding:12px 0}
+.kalka-journal h3{color:var(--draft-ink);font-size:17px}
+.kalka-journal p,.kalka-room-details p{max-width:55ch;margin:8px 0 0}
+.kalka-room-details{max-width:520px}
+.kalka-room-details p{margin:0 0 20px}
+.draft .kalka-link{display:inline-flex;gap:12px;align-items:center;justify-content:space-between;min-height:46px;padding:8px 12px;border:1px solid var(--draft-rule-color);color:var(--draft-ink);text-decoration:none;font-size:14px;font-weight:500;margin:4px 8px 4px 0}
+.draft .kalka-primary{background:var(--draft-ink);border-color:var(--draft-ink);color:var(--draft-white)}
+.kalka-link:hover,.draft .kalka-primary:hover{background:var(--kalka-ink);border-color:var(--kalka-ink);color:var(--draft-white)}
+.kalka-link:focus-visible,.kalka-address a:focus-visible{outline:2px solid var(--draft-blue);outline-offset:4px}
+.kalka-link:active,.kalka-address a:active{opacity:.82}
+.kalka-link[aria-disabled=true]{background:var(--draft-awning);color:var(--draft-muted);cursor:not-allowed}
+.kalka-skill-rail,.kalka-exhibits{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;
+ max-width:580px;padding:4px 0 0
+}
+.kalka-skill-rail button,.kalka-exhibits button{
+ display:flex;align-items:center;gap:8px;min-height:44px;min-width:0;text-align:left;padding:4px 8px;flex-wrap:wrap;
+ font-size:13px;border:1px solid var(--draft-rule-color);background:var(--draft-bar);transition:background-color 180ms,color 180ms,border-color 180ms
+}
+.kalka-skill-rail button>span,.kalka-exhibits button>span{font-size:11px}
+.kalka-skill-rail button[aria-pressed=true],.kalka-skill-rail button:hover,.kalka-exhibits button[aria-pressed=true],.kalka-exhibits button:hover{background:var(--kalka-ink);border-color:var(--kalka-ink);color:var(--draft-white)}
+.kalka-skill-drawer,.kalka-project-copy{
+ margin-top:12px;border-top:1px solid var(--kalka-ink);padding:12px 16px 12px;margin-right:4px;
+ max-width:570px;background:var(--draft-bar);animation:kalka-paper-rise 320ms var(--draft-ease) both
+}
+.kalka-project-copy{background:var(--draft-paper)}
+.kalka-project-copy h3{font:800 clamp(28px,3.8vw,56px)/.98 var(--draft-display);letter-spacing:-.035em;color:var(--kalka-ink)}
+.kalka-project-copy p,.kalka-skill-drawer p{margin:8px 0 12px}
+.kalka-tint-blue{--kalka-ink:var(--draft-blue)}
+.kalka-tint-red{--kalka-ink:var(--draft-red)}
+.kalka-tint-green{--kalka-ink:var(--kalka-green)}
+.kalka-tint-plum{--kalka-ink:var(--kalka-plum)}
+.kalka-tint-ochre{--kalka-ink:var(--kalka-ochre)}
+.kalka-tools{list-style:none;margin:8px 0;display:flex;gap:4px 8px;flex-wrap:wrap;padding:0}
+.kalka-tools li{border-bottom:1px solid var(--draft-rule-color);padding:4px 4px 4px 0;font-size:13px;white-space:nowrap}
+.kalka-stack h4{font-size:12px;color:var(--draft-muted)}
+.kalka-orderbook{border-top:1px solid var(--draft-rule-color);max-width:560px}
+.kalka-orderbook details{border-bottom:1px solid var(--draft-rule-color);background:var(--draft-bar)}
+.kalka-orderbook summary{cursor:pointer;list-style:none;min-height:44px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kalka-orderbook summary::-webkit-details-marker{display:none}
+.kalka-orderbook summary:after{content:'+';color:var(--kalka-ink)}
+.kalka-orderbook details[open] summary:after{content:'−'}
+.kalka-orderbook details p{margin:0;padding:0 12px 12px;color:var(--draft-muted);font-size:14px}
+.kalka-orderbook summary:focus-visible{outline:2px solid var(--draft-blue);outline-offset:2px}
+.kalka-address{border-top:1px solid var(--draft-rule-color);max-width:520px}
+.kalka-address a{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:47px;text-decoration:none;color:var(--draft-ink);border-bottom:1px solid var(--draft-rule-color);padding:4px 8px;background:var(--draft-bar);font-size:14px}
+.kalka-address a:first-child{background:var(--kalka-ink);color:var(--draft-white)}
+.kalka-address a:not(:first-child):hover{background:var(--draft-warm)}
+.kalka-address strong{overflow-wrap:anywhere;font-size:13px;font-weight:500}
+@keyframes kalka-paper-rise{from{opacity:0;transform:translateY(12px) rotate(-.4deg)}to{opacity:1;transform:none}}
+@keyframes kalka-title-open{from{opacity:.55;transform:translateY(12px)}to{opacity:1;transform:none}}
+.draft:not(.draft-away) .draft-title h1{animation:kalka-title-open 560ms var(--draft-ease) both}
+@media(max-width:900px){.draft-mast nav{gap:12px}.kalka-room-grid{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}}
+@media(max-width:699px){
+ .draft-title{top:auto;bottom:max(86px,10.8%)}
+ .draft-title p small{font-size:11px;margin-top:4px;max-width:235px}
+ .draft-mast nav{gap:4px}
+ .draft-mast .kalka-language button{min-width:30px;min-height:44px;padding:0 2px;font-size:11px}
+ .draft-mast .draft-index{gap:4px}
+ .draft-mast .draft-index span{display:none}
+ .draft-mast .draft-index{min-width:44px}
+ .draft-footer{min-height:70px;align-items:start;padding-bottom:24px}
+ .draft-title{bottom:max(96px,12%)}
+ .kalka-progress{position:absolute;inset:auto 0 0;justify-content:flex-start;margin-left:0}
+ .kalka-progress i{width:25px;height:27px}
+ .kalka-progress span{min-width:0;margin-left:auto;padding-left:4px;font-size:11px}
+ .draft .kalka-room{background:var(--draft-paper)}
+ .kalka-room-bar{padding:4px var(--draft-gutter);min-height:55px}
+ .kalka-room-grid{display:flex;flex-direction:column;padding:20px var(--draft-gutter) 32px;background:var(--draft-paper)}
+ .kalka-info h2{font-size:clamp(52px,13vw,80px)}
+ .kalka-lede{margin:12px 0 16px}
+ .kalka-mobile-art{display:block}
+ .kalka-room-photo{margin-top:20px}
+ .kalka-project-copy{margin-inline:0;padding:8px 12px 12px}
+ .kalka-project-copy .kalka-mobile-art{margin-bottom:12px}
+ .kalka-address a{grid-template-columns:90px minmax(0,1fr) auto;font-size:13px}
+}
+@media(max-height:750px) and (max-width:699px){.draft-title h1{font-size:clamp(50px,14.8vw,76px)}.draft-title p{margin:12px 0}}
+@media(prefers-reduced-motion:reduce){.draft *,.draft *:before,.draft *:after{transition:none!important;animation:none!important}}
+
+
+.kalka-bev-flow{display:flex;flex-wrap:wrap;gap:8px 12px;list-style:none;padding:0;margin:0 0 16px}
+.kalka-bev-flow li{border-top:1px solid var(--kalka-ink);padding:8px 0;color:var(--draft-muted);font-size:13px}
+.kalka-bev-flow li:not(:last-child)::after{content:'→';margin-left:12px;color:var(--kalka-ink)}
+
+.kalka-section-map{list-style:none;margin:0;padding:0}
+.draft .kalka-section-map .draft-list-item{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px}
+.kalka-section-map button span{font-size:11px;color:var(--draft-muted)}
+.kalka-section-map button[aria-current=location]{color:var(--draft-blue)}
+
+.kalka-continue{grid-column:1;align-self:start;margin:0;padding:12px 0;color:var(--draft-muted);font-size:13px}

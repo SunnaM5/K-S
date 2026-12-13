@@ -1,0 +1,210 @@
+/* Hallmark · S|K · one graphite drafting language across device compositions. */
+/* Critique · Keep the drawing dominant. Place controls within the comfortable reach of each screen. */
+.draft {
+ --kalka-left:max(var(--draft-gutter),env(safe-area-inset-left));
+ --kalka-right:max(var(--draft-gutter),env(safe-area-inset-right));
+ --kalka-top:env(safe-area-inset-top);
+ --kalka-bottom:env(safe-area-inset-bottom);
+}
+.draft-mast,.draft-footer{left:var(--kalka-left);right:var(--kalka-right)}
+.draft-mast{top:var(--kalka-top)}
+.draft-footer{bottom:var(--kalka-bottom)}
+.draft-title{left:var(--kalka-left)}
+.draft .kalka-room{scroll-padding-top:calc(76px + var(--kalka-top))}
+.kalka-room-bar{padding-inline:var(--kalka-left) var(--kalka-right);padding-top:max(8px,var(--kalka-top))}
+.kalka-room-grid{padding-inline:var(--kalka-left) var(--kalka-right);padding-bottom:max(32px,var(--kalka-bottom))}
+.draft-directory{max-height:calc(94svh - var(--kalka-top) - var(--kalka-bottom))}
+.draft-address a,.draft a{overflow-wrap:anywhere}
+.kalka-room-loading{margin:40px var(--kalka-left);color:var(--draft-ink)}
+.kalka-signature{position:absolute;width:clamp(66px,9vw,134px);height:auto;left:min(23vw,330px);bottom:0;overflow:visible;color:var(--draft-blue);opacity:.8}
+.kalka-signature path{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;animation:kalka-sign 1s .2s var(--draft-ease) backwards}
+@keyframes kalka-sign{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.kalka-fallback{position:absolute;inset:85px var(--kalka-right) 85px var(--kalka-left);display:grid;grid-template-columns:1fr minmax(0,1fr);align-items:end;z-index:1;pointer-events:none}
+.kalka-fallback img{grid-column:2;grid-row:1;width:100%;height:min(70svh,760px);object-fit:cover;opacity:.82;align-self:center;mask-image:linear-gradient(90deg,transparent,var(--draft-ink) 30%)}
+.kalka-fallback>div{grid-area:1/2;color:var(--draft-ink);background:var(--draft-paper);justify-self:start;padding:0 12px;pointer-events:auto}
+.draft[data-renderer=directory] .draft-scene{visibility:hidden}
+.draft[data-renderer=directory] .draft-paper-wash{display:none}
+.draft[data-renderer=directory] .kalka-room{background:var(--draft-paper)}
+.draft[data-renderer=directory] .kalka-room-photo{display:block;margin:0}
+.draft[data-renderer=directory] .kalka-project-copy .kalka-mobile-art{display:block;margin-bottom:12px}
+.kalka-pocket{box-sizing:border-box;min-height:100svh;background:var(--draft-paper);color:var(--draft-ink);font:400 13px/1.35 var(--draft-body);padding:max(6px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));text-align:center}
+.kalka-pocket-head{max-width:234px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--draft-rule-color)}
+.kalka-pocket h1{font:900 clamp(21px,13vw,37px)/.97 var(--draft-display);letter-spacing:-.04em;margin:8px auto 3px;max-width:270px;text-wrap:balance}
+.kalka-pocket p{margin:0 auto 4px;max-width:27ch}
+.kalka-pocket-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}
+.kalka-pocket a,.kalka-pocket button,.kalka-pocket select{display:inline-grid;place-items:center;min-height:30px;color:var(--draft-blue);font:inherit;background:none;border:0;text-underline-offset:3px}
+.kalka-pocket button{min-height:26px;text-decoration:underline;cursor:pointer}
+.kalka-pocket svg{display:block;margin:0 auto;background:var(--draft-white);color:var(--draft-ink);fill:currentColor;width:min(96px,70vw);height:auto}
+.kalka-pocket :is(a,button,select):focus-visible{outline:2px solid var(--draft-blue);outline-offset:1px}
+.draft[data-mode=tv]{--draft-gutter:clamp(46px,6.25vw,135px)}
+.draft[data-mode=tv] *{animation:none!important;transition:none!important}
+.draft[data-mode=tv] .draft-title{max-width:670px;top:23%}
+.draft[data-mode=tv] .draft-title p,.draft[data-mode=tv] .kalka-lede{font-size:clamp(21px,1.7vw,32px)}
+.draft[data-mode=tv] .draft-title small{font-size:clamp(16px,1.15vw,22px)}
+.draft[data-mode=tv] :is(button,a,summary){min-height:52px;font-size:clamp(17px,1.25vw,24px)}
+.draft[data-mode=tv] .draft-directory{width:min(90%,720px)}
+.draft[data-mode=tv] .draft-desktop-help{display:inline}
+.draft[data-mode=tv] .draft-touch-help{display:none}
+.draft[data-mode=tv] :is(button,a,summary):focus{outline:3px solid var(--draft-blue);outline-offset:2px}
+@media(min-width:700px) and (max-width:1099px){
+ .draft{--draft-gutter:clamp(24px,4.7vw,47px)}
+ .draft-title{top:22%;max-width:57%}
+ .draft-title h1{font-size:clamp(76px,12vw,119px)}
+ .kalka-room-grid{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);padding-top:34px}
+}
+@media(min-width:700px) and (max-width:1099px) and (orientation:portrait){
+ .draft-title{top:auto;bottom:max(18%,calc(98px + var(--kalka-bottom)));max-width:75%}
+ .draft-paper-wash{background:linear-gradient(0deg,var(--draft-wash),var(--draft-tint) 41%,var(--draft-clear) 72%)}
+ .kalka-room-grid{background:var(--draft-paper);grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px}
+ .kalka-room-photo{display:block;margin:4px 0 0;position:sticky;top:82px;align-self:start}
+ .kalka-room-work .kalka-room-grid{display:block}
+ .kalka-room-work .kalka-info{max-width:none}
+ .kalka-room-work .kalka-exhibits{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kalka-room-work .kalka-project-copy .kalka-mobile-art{display:block;float:right;width:41%;margin:0 0 14px 14px}
+ .kalka-room-work .kalka-project-copy{max-width:none;display:flow-root}
+}
+@media(min-width:2100px){
+ .draft{--draft-gutter:clamp(85px,6vw,270px)}
+ .draft-title{left:max(var(--kalka-left),calc((100% - 2620px)/2))}
+ .draft-title h1{font-size:clamp(154px,8.1vw,250px)}
+ .draft-title p{font-size:clamp(20px,1.26vw,28px)}
+ .draft-title small{font-size:16px}
+ .draft-mast,.draft-footer{max-width:2620px;min-height:82px}
+ .kalka-room-grid{max-width:2780px}
+ .kalka-info{--kalka-reading:740px}
+}
+@media(min-width:1100px) and (min-aspect-ratio:21/10){
+ .draft-title{top:calc(20% + var(--kalka-top));left:max(var(--kalka-left),15%);max-width:47%}
+ .draft-title h1{font-size:clamp(76px,min(9.5vw,20vh),217px)}
+ .draft-paper-wash{background:linear-gradient(90deg,var(--draft-wash),var(--draft-tint) 27%,var(--draft-clear) 64%),linear-gradient(0deg,var(--draft-tint),var(--draft-clear) 22%)}
+ .kalka-room-grid{max-width:2160px}
+}
+@media(max-width:699px){
+ .draft-title{right:var(--kalka-right);bottom:calc(max(96px,12%) + var(--kalka-bottom))}
+ .kalka-signature{left:auto;right:2px;bottom:8px;width:62px}
+ .draft .draft-portal{min-height:40px}
+ .kalka-fallback{grid-template-columns:minmax(0,1fr);inset:75px var(--kalka-right) calc(94px + var(--kalka-bottom)) var(--kalka-left)}
+ .kalka-fallback img,.kalka-fallback>div{grid-column:1}
+ .kalka-fallback img{height:100%;mask-image:linear-gradient(0deg,transparent,var(--draft-ink) 68%)}
+ .kalka-fallback>div{align-self:start}
+}
+@media(max-height:500px) and (max-width:1000px) and (orientation:landscape){
+ .draft-title{top:calc(75px + var(--kalka-top));left:var(--kalka-left);right:auto;bottom:auto;max-width:min(62%,385px)}
+ .draft-title h1{font-size:clamp(42px,13.6vh,66px)}
+ .draft-title p{font-size:13px;margin:8px 0}
+ .draft-title p small{font-size:10px;margin:2px 0 0;max-width:none}
+ .draft-title br{display:none}
+ .draft-title br:after{content:' '}
+ .draft-title .draft-rule{width:50px;margin-bottom:8px}
+ .draft .draft-enter{min-height:42px}
+ .draft-footer{min-height:49px;padding-bottom:0;align-items:center}
+ .kalka-progress{position:static}
+ .kalka-room-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:16px;background:var(--draft-paper)}
+ .kalka-room-photo{display:block;margin:0}
+ .kalka-room-work .kalka-room-grid{display:block}
+ .kalka-room-work .kalka-info{max-width:none}
+ .kalka-room-work .kalka-project-copy{display:flow-root}
+ .kalka-room-work .kalka-project-copy .kalka-mobile-art{display:block;float:right;width:36%;margin:0 0 8px 8px}
+}
+@media(prefers-reduced-motion:reduce){.kalka-signature path{animation:none}}
+
+.kalka-blueprint{position:relative;margin:12px 0 18px;padding:10px 12px;border:1px solid var(--draft-rule-color);background:var(--draft-bar);color:var(--kalka-ink)}
+.kalka-blueprint ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0;margin:0}
+.kalka-blueprint li{min-width:0;display:flex;align-items:center;gap:6px;padding:5px 2px;overflow-wrap:anywhere;font-size:12px}
+.kalka-blueprint li span{display:grid;place-items:center;flex:none;width:18px;height:18px;border:1px solid currentColor;transform:rotate(-5deg);font-size:10px}
+.draft .kalka-blueprint button,.draft .kalka-archive-open{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:4px 8px;color:var(--kalka-ink);text-align:left}
+.kalka-case-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+.draft .kalka-case-tabs button{border:1px solid var(--draft-rule-color);min-height:44px;padding:6px 10px;font-size:13px;text-align:left}
+.draft .kalka-case-tabs button[aria-pressed=true]{background:var(--kalka-ink);color:var(--draft-white);border-color:var(--kalka-ink)}
+.kalka-case-panel{padding:9px 0;border-top:1px dashed var(--draft-rule-color);min-height:125px}
+.kalka-case-panel h4,.kalka-skill-drawer h4{font-size:14px;color:var(--kalka-ink)}
+.kalka-case-panel p{margin:5px 0 8px}
+.kalka-notes{margin:12px 0}
+.kalka-learning,.kalka-public-view{max-width:560px;border-bottom:1px solid var(--draft-rule-color);background:var(--draft-bar);padding:4px 10px;margin:10px 0}
+.kalka-learning summary,.kalka-public-view summary{min-height:44px;padding:9px 0;cursor:pointer;color:var(--kalka-ink)}
+.kalka-learning summary:focus-visible,.kalka-public-view summary:focus-visible{outline:2px solid var(--draft-blue)}
+.kalka-learning p,.kalka-notes details p,.kalka-archive details p{font-size:15px;line-height:1.55}
+.kalka-room-details .kalka-notes p{margin:0}
+.kalka-public-view img{display:block;width:100%;height:auto;margin:0 0 8px;border:1px solid var(--draft-rule-color)}
+@media(max-width:399px){
+ .kalka-blueprint li{gap:4px;font-size:11px}
+ .kalka-blueprint li span{width:15px;height:15px}
+}
+
+.draft-title h1 span:first-child{display:block}
+@media(max-height:500px) and (max-width:1000px) and (orientation:landscape){
+ .draft-title h1 span:first-child{display:inline}
+}
+.draft-title h1 span{white-space:nowrap}
+.draft-title h1::after{content:none}
+.draft-title h1 span:last-child::after{content:'.';color:var(--draft-blue)}
+@media(min-width:1100px) and (max-height:810px){
+ .draft-title{top:22%}
+ .draft-title h1{font-size:clamp(104px,9.1vw,152px)}
+}
+@media(min-width:2100px){.draft-title{max-width:min(47%,1150px)}}
+@media(max-width:699px){
+ .draft:not(.draft-away) .draft-portal-skills{visibility:hidden}
+}
+@media(pointer:coarse) and (min-width:700px){
+ .draft-desktop-help{display:none}
+ .draft-touch-help{display:inline}
+}
+
+@media(min-width:1700px) and (orientation:landscape){.draft:not(.draft-away) .draft-portal-skills{visibility:hidden}}
+@media(min-width:1100px) and (max-width:1699px){.draft:not(.draft-away) .draft-portal-skills{visibility:hidden}}
+@media(min-width:5000px){
+ .draft{--draft-gutter:10vw}
+ .draft-title{top:24%;left:var(--kalka-left);max-width:43%;max-width:min(43%,2400px)}
+ .draft-title h1{font-size:clamp(275px,6.15vw,515px)}
+ .draft-title p{font-size:clamp(32px,1.02vw,84px);margin:46px 0}
+ .draft-title p small{font-size:clamp(24px,.62vw,48px);margin:18px 0}
+ .draft-title .draft-rule{width:150px;height:12px;margin-bottom:21px}
+ .kalka-signature{width:240px;left:min(15vw,830px)}
+ .draft-mast,.draft-footer{max-width:none;min-height:129px}
+ .draft-mast nav{gap:44px}
+ .draft .draft-wordmark,.draft .draft-mast button,.draft .draft-scroll,.kalka-progress span{font-size:clamp(26px,.49vw,38px);min-height:82px}
+ .draft .kalka-language button{min-width:75px}
+ .draft .draft-enter{font-size:clamp(25px,.53vw,44px);min-height:83px;padding:14px 27px}
+ .draft .draft-portal{min-height:76px;font-size:29px;padding:8px 18px}
+ .kalka-progress i{width:44px}
+ .kalka-progress i:before{width:28px}
+ .draft-directory{width:min(95%,950px)}
+ .draft-directory section{padding:40px}
+ .draft .draft-directory .draft-list-item{min-height:88px;font-size:32px}
+ .kalka-room-grid{max-width:none;padding-top:110px}
+ .kalka-info{max-width:1180px;font-size:26px}
+ .kalka-info h2{font-size:clamp(151px,3.2vw,260px)}
+ .kalka-lede{font-size:35px}
+}
+
+.kalka-room :is(a,button,summary){scroll-margin-block:8px}
+.kalka-skill-drawer .kalka-skill-level{padding-inline-start:8px;border-inline-start:2px solid var(--kalka-ink);font-size:13px;color:var(--draft-muted)}
+@media (pointer:coarse){
+ .draft .draft-portal,.draft .kalka-skill-rail button,.draft .kalka-exhibits button{min-height:44px}
+ .kalka-pocket select{min-height:32px}
+}
+
+.kalka-pocket .sk-watch-print .sk-mark{fill:none;background:none}
+@media(max-height:260px){
+ .kalka-pocket{padding-block:3px 5px}
+ .kalka-pocket h1{font-size:clamp(15px,9.5vw,22px);margin:4px auto 2px;line-height:1;white-space:nowrap}
+ .kalka-pocket p{line-height:1.2;margin-bottom:2px}
+ .kalka-pocket-links a,.kalka-pocket button{min-height:24px}
+ .kalka-pocket svg[role=img]{width:min(78px,70vw)}
+}
+@media (min-width:700px) and (max-width:1000px) and (max-height:500px){
+ .draft:not(.draft-away) .draft-portal-skills{visibility:hidden}
+}
+.draft[data-mode=tv] .kalka-room :is(p,.kalka-about-roles,.kalka-about-leaf summary,.kalka-about-blueprint button,.kalka-about-study){
+ font-size:clamp(19px,1.2vw,31px)
+}
+.draft[data-mode=tv] .kalka-about-intro,.draft[data-mode=tv] .kalka-about-chapter{max-width:920px}
+@media(min-width:2800px){
+ .draft[data-mode=tv] .kalka-info{max-width:950px}
+ .draft[data-mode=tv] .kalka-about-intro h3{font-size:141px}
+ .draft[data-mode=tv] .kalka-about-intro h2,.draft[data-mode=tv] .kalka-about-facts{font-size:24px}
+ .draft[data-mode=tv] .kalka-about-workspace figcaption{font-size:22px}
+ .draft[data-mode=tv] .kalka-about-chapter button{font-size:25px}
+ .draft[data-mode=tv] .kalka-about-leaf h3{font-size:61px}
+}

@@ -1,0 +1,102 @@
+/* S|K · biography printed as a working spread in the existing sketchbook. */
+.kalka-about-book {
+ --about-line:color-mix(in srgb,var(--draft-blue) 22%,transparent);
+ --about-grid:color-mix(in srgb,var(--draft-blue) 8%,transparent);
+ display:grid;
+ grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+ grid-template-areas:"intro drawing" "chapter drawing";
+ grid-template-rows:auto 1fr;
+ align-content:start;
+ column-gap:clamp(28px,6vw,110px);
+ row-gap:21px;
+}
+.kalka-about-intro,.kalka-about-chapter {min-width:0;max-width:680px}
+.kalka-room-about .kalka-room-bar {background:var(--draft-paper)}
+.kalka-about-intro {grid-area:intro}
+.kalka-about-intro h2 {font:600 16px/1.35 var(--draft-body);color:var(--draft-blue);margin:0 0 8px}
+.kalka-about-intro h3 {font:900 clamp(50px,6.25vw,112px)/.89 var(--draft-display);letter-spacing:-.062em;color:var(--draft-ink);margin:0;text-wrap:balance;overflow-wrap:break-word;animation:kalka-paper-rise 440ms var(--draft-ease) both}
+.kalka-about-roles {font-size:clamp(14px,1.22vw,19px);font-weight:500;margin:15px 0 10px;line-height:1.45}
+.kalka-about-facts {display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--draft-blue);font-size:13px}
+.kalka-about-facts span {border-bottom:1px solid var(--about-line);padding-bottom:3px}
+.kalka-about-lede {margin:12px 0 0;max-width:55ch;color:var(--draft-muted);font-size:15px;line-height:1.6}
+.kalka-about-workspace {grid-area:drawing;position:sticky;top:clamp(120px,18vh,230px);align-self:start;margin:clamp(58px,15vh,170px) 0 18px;background:var(--draft-paper);border:1px solid var(--draft-rule-color);box-shadow:5px 6px 0 var(--draft-dim);transform:rotate(-1.6deg);isolation:isolate;animation:kalka-about-sheet 540ms var(--draft-ease) both}
+.kalka-about-workspace::before {content:"";position:absolute;z-index:1;left:20%;top:-10px;width:64px;height:18px;background:var(--draft-blue);opacity:.82;transform:rotate(-6deg);clip-path:polygon(0 3%,98% 0,100% 94%,2% 100%)}
+.kalka-about-workspace img {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.kalka-about-workspace figcaption {padding:10px 13px;border-top:1px solid var(--draft-rule-color);color:var(--draft-muted);font-size:13px}
+.kalka-about-chapter {grid-area:chapter}
+.kalka-about-chapter nav {display:flex;flex-wrap:wrap;gap:0 13px;border-bottom:1px solid var(--draft-rule-color);margin-bottom:16px}
+.draft .kalka-about-chapter nav button {border-bottom:2px solid var(--draft-clear);padding:4px 2px;min-height:44px;font-size:14px;text-align:left;white-space:normal}
+.draft .kalka-about-chapter nav button:hover,.draft .kalka-about-chapter nav button[aria-pressed=true] {color:var(--draft-blue)}
+.draft .kalka-about-chapter nav button[aria-pressed=true] {border-bottom-color:var(--draft-blue)}
+.kalka-about-leaf {animation:kalka-paper-rise 300ms var(--draft-ease) both;min-width:0}
+.kalka-about-leaf h3,.kalka-about-subhead {font:800 clamp(27px,3vw,47px)/1.03 var(--draft-display);color:var(--draft-ink);letter-spacing:-.041em;margin:0 0 12px}
+.kalka-about-subhead {margin:26px 0 10px;font-size:clamp(23px,2.32vw,38px)}
+.kalka-about-book p {max-width:64ch}
+.kalka-about-leaf p {font-size:15px;color:var(--draft-muted);line-height:1.6;margin:0 0 12px}
+.kalka-about-book summary {list-style:none;cursor:pointer}
+.kalka-about-book summary::-webkit-details-marker {display:none}
+.kalka-about-book :is(a,button,summary):focus-visible {outline:2px solid var(--draft-blue);outline-offset:2px}
+.kalka-about-book summary::after {content:"+";color:var(--draft-blue);font-size:19px;line-height:1;font-weight:400;margin-left:auto}
+.kalka-about-book details[open]>summary::after {content:"−"}
+.kalka-about-timeline {list-style:none;padding:0 0 0 18px;margin:0;position:relative}
+.kalka-about-timeline::before {content:"";position:absolute;top:4px;left:4px;bottom:3px;border-left:1px solid var(--about-line);transform-origin:top;animation:kalka-about-line 420ms var(--draft-ease) both}
+.kalka-about-timeline li {position:relative;border-top:1px solid var(--draft-rule-color)}
+.kalka-about-timeline li:last-child {border-bottom:1px solid var(--draft-rule-color)}
+.kalka-about-timeline li::before {content:"";position:absolute;left:-17px;top:26px;width:7px;height:7px;transform:rotate(-10deg);background:var(--draft-paper);border:1px solid var(--draft-blue)}
+.kalka-about-timeline li:has(details[open])::before {background:var(--draft-blue)}
+.kalka-about-timeline summary {min-height:60px;display:flex;align-items:center;gap:12px;font-weight:600;padding:4px 6px 4px 0}
+.kalka-about-sketch {width:44px;height:44px;color:var(--draft-graphite);flex:none}
+.kalka-about-timeline details[open] .kalka-about-sketch {color:var(--draft-blue)}
+.kalka-about-timeline details[open] .kalka-about-sketch path {stroke-dasharray:1;animation:kalka-about-ink 440ms var(--draft-ease) both}
+.kalka-about-timeline p {padding-left:56px;margin-right:6px}
+.kalka-about-disclosures {border-top:1px solid var(--draft-rule-color);background:var(--draft-bar)}
+.kalka-about-disclosures details {border-bottom:1px solid var(--draft-rule-color)}
+.kalka-about-disclosures summary {display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;font-size:15px;font-weight:500}
+.kalka-about-disclosures summary:hover,.kalka-about-disclosures details[open]>summary {color:var(--draft-blue)}
+.kalka-about-detail {padding:2px 12px 2px}
+.kalka-about-links {display:flex;flex-wrap:wrap;gap:5px 11px;margin-bottom:8px}
+.kalka-about-links a,.kalka-about-inline {display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px;color:var(--draft-blue);text-decoration-thickness:1px;text-underline-offset:4px;font-size:14px}
+.kalka-about-links a:hover,.kalka-about-inline:hover {color:var(--draft-ink)}
+.kalka-about-blueprint {min-width:0;border:1px solid var(--about-line);padding:15px;background-color:var(--draft-paper);background-image:linear-gradient(var(--about-grid) 1px,transparent 1px),linear-gradient(90deg,var(--about-grid) 1px,transparent 1px);background-size:15px 15px}
+.kalka-about-blueprint h4 {margin:0;color:var(--draft-blue);font-size:14px}
+.kalka-about-circuit {width:100%;height:55px;display:block;stroke:var(--about-line);fill:none;stroke-width:1.3}
+.kalka-about-circuit .kalka-about-trace {stroke:var(--draft-blue);stroke-width:2;animation:kalka-about-ink 380ms var(--draft-ease) both}
+.kalka-about-blueprint ol {list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0;margin:0}
+.draft .kalka-about-blueprint button {width:100%;display:flex;align-items:center;gap:6px;padding:5px;min-height:44px;text-align:left;font-size:13px;border:1px solid var(--about-line);background:var(--draft-paper);overflow-wrap:anywhere}
+.draft .kalka-about-blueprint button span {flex:none;color:var(--draft-blue);font-size:11px}
+.draft .kalka-about-blueprint button[aria-pressed=true] {background:var(--draft-blue);color:var(--draft-white)}
+.draft .kalka-about-blueprint button[aria-pressed=true] span {color:var(--draft-white)}
+.kalka-about-step-copy {margin-top:12px;border-top:1px dashed var(--draft-blue);padding:12px 0 0;animation:kalka-paper-rise 270ms var(--draft-ease) both}
+.kalka-about-step-copy h5 {font-size:16px;margin:0 0 4px;color:var(--draft-blue)}
+.kalka-about-step-copy p {margin-bottom:0}
+.kalka-about-companies {display:grid;gap:13px}
+.kalka-about-companies article {display:grid;grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);gap:13px;min-width:0;border:1px solid var(--draft-rule-color);padding:9px;background:var(--draft-bar)}
+.kalka-about-companies img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--draft-rule-color)}
+.kalka-about-companies h4 {margin:0 0 5px;font:800 clamp(27px,3vw,46px)/1 var(--draft-display);letter-spacing:-.04em;color:var(--draft-blue)}
+.kalka-about-companies p {margin-bottom:3px}
+.kalka-about-study {margin:0;padding:2px 12px 12px 28px;color:var(--draft-muted);font-size:14px;line-height:1.65}
+@keyframes kalka-about-ink {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes kalka-about-line {from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes kalka-about-sheet {from{opacity:0;transform:translateY(12px) rotate(-2.8deg)}to{opacity:1;transform:rotate(-1.6deg)}}
+@media(max-width:1099px) and (orientation:portrait) {
+ .kalka-about-book {grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);column-gap:23px}
+ .kalka-about-workspace {margin-top:64px}
+}
+@media(max-width:699px),(max-height:500px) and (max-width:900px) {
+ .kalka-about-book {display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "drawing" "chapter";grid-template-rows:auto auto 1fr;row-gap:14px}
+ .kalka-about-intro h3 {font-size:clamp(46px,13vw,70px)}
+ .kalka-about-roles {margin:10px 0 8px}
+ .kalka-about-workspace {position:relative;top:auto;margin:4px 2px 0;transform:none}
+ .kalka-about-workspace img {aspect-ratio:2.25/1;max-height:210px}
+ .kalka-about-workspace figcaption {font-size:11px;padding:5px 8px}
+ .kalka-about-chapter nav {gap:0 8px;margin-bottom:12px}
+ .draft .kalka-about-chapter nav button {font-size:13px}
+ .kalka-about-timeline p {padding-left:0}
+ .kalka-about-companies article {grid-template-columns:minmax(0,1fr)}
+ .kalka-about-companies img {aspect-ratio:2/1;width:100%}
+}
+@media(max-width:540px){
+ .kalka-about-blueprint ol {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kalka-about-blueprint {padding:10px}
+}
+@media(prefers-reduced-motion:reduce) {.kalka-about-book *,.kalka-about-book *::before,.kalka-about-book *::after {animation:none!important}}
