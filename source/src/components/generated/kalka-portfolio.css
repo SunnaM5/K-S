@@ -146,3 +146,33 @@
 .kalka-section-map button[aria-current=location]{color:var(--draft-blue)}
 
 .kalka-continue{grid-column:1;align-self:start;margin:0;padding:12px 0;color:var(--draft-muted);font-size:13px}
+
+.draft .kalka-room-work{
+ --project-paper:#fffaf0;
+ --project-sheet:#fffdf7;
+ --project-rule:#dcd6ca;
+ --project-mist:#edf2ff;
+ --project-edge:#fffaf0f5;
+ --project-wash:#fffaf0e8;
+}
+.kalka-room-work .kalka-room-bar{background:var(--project-sheet);border-color:var(--project-rule)}
+.kalka-room-work .kalka-work{background:linear-gradient(90deg,var(--project-edge),var(--project-wash) 41%,var(--kalka-room-clear) 62%)}
+.draft .kalka-room-work .kalka-case-tabs button,
+.draft .kalka-room-work .kalka-exhibits button{background:var(--project-sheet);border-color:var(--project-rule);border-radius:3px}
+.draft .kalka-room-work .kalka-case-tabs button:is(:hover,[aria-pressed=true]),
+.draft .kalka-room-work .kalka-exhibits button:is(:hover,[aria-pressed=true]){
+ background:var(--project-mist);border-color:var(--kalka-ink);color:var(--kalka-ink)
+}
+.kalka-room-work .kalka-exhibits{gap:6px}
+.kalka-room-work .kalka-project-copy{margin-top:18px;background:var(--project-sheet);border-top:2px solid var(--kalka-ink);padding-top:16px}
+.draft .kalka-room-work .kalka-primary{background:var(--kalka-ink);border-color:var(--kalka-ink);border-radius:3px}
+.draft .kalka-room-work .kalka-primary:hover{background:var(--project-mist);color:var(--kalka-ink)}
+.kalka-room-work .kalka-project-directory input{background:var(--project-sheet);border-color:var(--project-rule);border-radius:3px}
+.kalka-room-work .kalka-project-directory ul{border-color:var(--project-rule)}
+.kalka-room-work .kalka-project-directory a{min-height:60px;background:var(--project-sheet);border-color:var(--project-rule)}
+.kalka-room-work .kalka-project-directory a:hover{background:var(--project-mist)}
+.kalka-room-work .kalka-archive details{background:var(--project-sheet);border-color:var(--project-rule)}
+@media(max-width:699px){
+ .draft .kalka-room-work,.kalka-room-work .kalka-work{background:var(--project-paper)}
+ .kalka-room-work .kalka-project-copy .kalka-mobile-art{margin:12px 0 16px}
+}

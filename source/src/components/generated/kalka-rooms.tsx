@@ -69,8 +69,8 @@ function CaseStudy({lang,projectIndex,art}:{lang:Locale;projectIndex:number;art:
   'Graphite illustration for '+project.name
  ])
  return <article className={'kalka-project-copy kalka-tint-'+project.tone}>
-  <figure className="kalka-mobile-art"><img src={art} alt={artworkAlt} decoding="async" width="506" height="506"/></figure>
   <h3>{project.name}</h3><p>{tr(lang,project.desc)}</p>
+  <figure className="kalka-mobile-art"><img src={art} alt={artworkAlt} decoding="async" width="506" height="506"/></figure>
   <div className="kalka-case-tabs" aria-label={tr(lang,copy.projectList)}>
    {tabs.map((label,index)=><button key={label[2]} type="button" aria-pressed={tab===index} onClick={()=>setTab(index)}>{tr(lang,label)}</button>)}
   </div>
@@ -111,9 +111,9 @@ function ProjectGallery({lang,projectIndex,projectArt,onProject}:{lang:Locale;pr
  const exhibitsTitle=useRef<HTMLButtonElement>(null)
  return <>
   <div className="kalka-case-tabs kalka-gallery-tabs">
-   <button ref={exhibitsTitle} type="button" aria-pressed={view==='exhibits'} onClick={()=>setView('exhibits')}>{tr(lang,copy.projectList)}</button>
+   <button ref={exhibitsTitle} type="button" aria-pressed={view==='exhibits'} onClick={()=>setView('exhibits')}>{tr(lang,['Экспонаты','Eksponatlar','Exhibits'])}</button>
    <button type="button" aria-pressed={view==='directory'} onClick={()=>setView('directory')}>{tr(lang,moreWorks)}</button>
-   <button type="button" aria-pressed={view==='archive'} onClick={()=>setView('archive')}>{tr(lang,words.archive)}</button>
+   <button type="button" aria-pressed={view==='archive'} onClick={()=>setView('archive')}>{tr(lang,['Архив','Arxiv','Archive'])}</button>
   </div>
   {view==='directory'?<ProjectDirectory lang={lang}/>:view==='archive'?<section className="kalka-orderbook kalka-archive" aria-label={tr(lang,words.archive)}>{archive.map(entry=>{
    const index='caseId' in entry?projects.findIndex(project=>project.id===entry.caseId):-1
