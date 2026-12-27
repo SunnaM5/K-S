@@ -57,6 +57,9 @@
 .kalka-about-links {display:flex;flex-wrap:wrap;gap:5px 11px;margin-bottom:8px}
 .kalka-about-links a,.kalka-about-inline {display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px;color:var(--draft-blue);text-decoration-thickness:1px;text-underline-offset:4px;font-size:14px}
 .kalka-about-links a:hover,.kalka-about-inline:hover {color:var(--draft-ink)}
+.kalka-about-related {margin:0 0 6px;padding-top:6px;border-top:1px dashed var(--about-line)}
+.kalka-about-related p {margin:0;color:var(--draft-muted);font-size:13px}
+.kalka-about-related .kalka-about-links {margin-bottom:0}
 .kalka-about-blueprint {min-width:0;border:1px solid var(--about-line);padding:15px;background-color:var(--draft-paper);background-image:linear-gradient(var(--about-grid) 1px,transparent 1px),linear-gradient(90deg,var(--about-grid) 1px,transparent 1px);background-size:15px 15px}
 .kalka-about-blueprint h4 {margin:0;color:var(--draft-blue);font-size:14px}
 .kalka-about-circuit {width:100%;height:55px;display:block;stroke:var(--about-line);fill:none;stroke-width:1.3}

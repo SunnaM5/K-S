@@ -1,4 +1,5 @@
 import type {Label} from './kalka-content'
+import type {ProjectSiteUrl} from './kalka-project-sites'
 
 type Entry={title:Label;body:Label}
 const entry=(title:Label,body:Label):Entry=>({title,body})
@@ -103,15 +104,32 @@ export const capabilities=[
  ])
 ]
 
-type Evidence=Entry&{projects:readonly string[]}
-export const experience:Evidence[]=[
- {title:['Магазины и каталоги','Do‘konlar va kataloglar','Stores and catalogs'],body:['Anori показывает управление каталогом украшений и категориями. StorePCShop объединяет готовые компьютеры и отдельные комплектующие.','Anori zargarlik mahsulotlari katalogi va toifalarni boshqarishni ko‘rsatadi. StorePCShop tayyor kompyuterlar va qismlarni birlashtiradi.','Anori illustrates jewelry catalog and category management. StorePCShop brings complete PCs and components into one store.'],projects:['anori','storepcshop']},
- {title:['Внутренние CRM','Ichki CRM tizimlari','Internal CRM applications'],body:['В кейсах StorePCShop и Shark Denta описаны отдельные CRM-направления для сотрудников. Публичные витрины и внутренние рабочие системы решают разные задачи.','StorePCShop va Shark Denta keyslarida xodimlar uchun alohida CRM yo‘nalishlari tasvirlangan. Ochiq vitrinalar va ichki tizimlarning vazifalari turlicha.','The StorePCShop and Shark Denta cases describe separate CRM initiatives for staff. The public sites and internal systems address different workflows.'],projects:['storepcshop','shark-denta']},
- {title:['ИИ для SMM','SMM uchun AI','AI-powered social content'],body:['BevHub AI SMM показывает путь от описания продукта к сценарию генерации видео для соцсетей.','BevHub AI SMM mahsulot tavsifidan ijtimoiy tarmoqlar uchun video generatsiyasi ssenariysigacha bo‘lgan yo‘lni ko‘rsatadi.','BevHub AI SMM shows the path from a product description to a social-media video generation workflow.'],projects:['bevhub-ai-smm']},
- {title:['Конфигурация ПК','Kompyuter konfiguratsiyasi','PC configuration and shopping'],body:['GameZoneBuild посвящён подбору комплектующих, бюджету сборки и AI-помощи. StorePCShop соединяет выбор деталей с каталогом магазина.','GameZoneBuild qismlar, yig‘ma byudjeti va AI yordamiga qaratilgan. StorePCShop qismlar tanlovini do‘kon katalogiga bog‘laydi.','GameZoneBuild focuses on parts, build budgets and AI assistance. StorePCShop connects component selection to a store catalog.'],projects:['gamezonebuild','storepcshop']},
- {title:['Стоматологический бизнес','Stomatologiya biznesi','Dental business systems'],body:['Shark Denta объединяет публичный сайт клиники с отдельным CRM-направлением. В кейсе описано подключение SMS-уведомлений через Eskiz.','Shark Denta klinikaning ochiq sayti va alohida CRM yo‘nalishini qamraydi. Keysda Eskiz orqali SMS bildirishnomalari tasvirlangan.','Shark Denta covers the clinic’s public site and a separate CRM initiative. The case describes SMS notifications through Eskiz.'],projects:['shark-denta']},
- {title:['Многоязычные приложения','Ko‘p tilli ilovalar','Multilingual applications'],body:['Русский и узбекский интерфейсы в Anori и Keyllect поддерживают работу с одним ассортиментом на двух языках.','Anori va Keyllect’dagi ruscha va o‘zbekcha interfeyslar bitta assortimentni ikki tilda taqdim etadi.','The Russian and Uzbek interfaces in Anori and Keyllect present the same assortment in two languages.'],projects:['anori','keyllect']},
- {title:['Заказы и автоматизация в Telegram','Telegram’da buyurtma va avtomatlashtirish','Telegram orders and automation'],body:['В Keyllect покупатель начинает с каталога и продолжает сценарий заказа в Telegram.','Keyllect’da xaridor katalogdan boshlaydi va buyurtmani Telegram’da davom ettiradi.','In Keyllect, a customer starts in the catalog and carries the order workflow into Telegram.'],projects:['keyllect']}
+export type ExperienceEvidence=Entry&{
+ projects:readonly string[];
+ related:{title:Label;sites:readonly [ProjectSiteUrl,ProjectSiteUrl]};
+}
+export const experience:ExperienceEvidence[]=[
+ {title:['Магазины и каталоги','Do‘konlar va kataloglar','Stores and catalogs'],body:['Anori показывает управление каталогом украшений и категориями. StorePCShop объединяет готовые компьютеры и отдельные комплектующие.','Anori zargarlik mahsulotlari katalogi va toifalarni boshqarishni ko‘rsatadi. StorePCShop tayyor kompyuterlar va qismlarni birlashtiradi.','Anori illustrates jewelry catalog and category management. StorePCShop brings complete PCs and components into one store.'],projects:['anori','storepcshop'],
+  related:{title:["Ещё витрины","Yana vitrinlar","More storefronts"],sites:['https://silverium-1mc.pages.dev/','https://dora-1c5.pages.dev/']}
+ },
+ {title:['Внутренние CRM','Ichki CRM tizimlari','Internal CRM applications'],body:['В кейсах StorePCShop и Shark Denta описаны отдельные CRM-направления для сотрудников. Публичные витрины и внутренние рабочие системы решают разные задачи.','StorePCShop va Shark Denta keyslarida xodimlar uchun alohida CRM yo‘nalishlari tasvirlangan. Ochiq vitrinalar va ichki tizimlarning vazifalari turlicha.','The StorePCShop and Shark Denta cases describe separate CRM initiatives for staff. The public sites and internal systems address different workflows.'],projects:['storepcshop','shark-denta'],
+  related:{title:["Демо заявок и статусов","Ariza va holat demolari","Request and status demos"],sites:['https://ok-shoes-bags.pages.dev/','https://zveropolis-uz.pages.dev/']}
+ },
+ {title:['ИИ для SMM','SMM uchun AI','AI-powered social content'],body:['BevHub AI SMM показывает путь от описания продукта к сценарию генерации видео для соцсетей.','BevHub AI SMM mahsulot tavsifidan ijtimoiy tarmoqlar uchun video generatsiyasi ssenariysigacha bo‘lgan yo‘lni ko‘rsatadi.','BevHub AI SMM shows the path from a product description to a social-media video generation workflow.'],projects:['bevhub-ai-smm'],
+  related:{title:["Другие проекты BevHub","BevHub’ning boshqa loyihalari","More BevHub projects"],sites:['https://bevhubaisayt.pages.dev/','https://bevhub-one.pages.dev/']}
+ },
+ {title:['Конфигурация ПК','Kompyuter konfiguratsiyasi','PC configuration and shopping'],body:['GameZoneBuild посвящён подбору комплектующих, бюджету сборки и AI-помощи. StorePCShop соединяет выбор деталей с каталогом магазина.','GameZoneBuild qismlar, yig‘ma byudjeti va AI yordamiga qaratilgan. StorePCShop qismlar tanlovini do‘kon katalogiga bog‘laydi.','GameZoneBuild focuses on parts, build budgets and AI assistance. StorePCShop connects component selection to a store catalog.'],projects:['gamezonebuild','storepcshop'],
+  related:{title:["Каталоги техники","Texnika kataloglari","Electronics catalogs"],sites:['https://grantcomputers.pages.dev/','https://macone.pages.dev/']}
+ },
+ {title:['Стоматологический бизнес','Stomatologiya biznesi','Dental business systems'],body:['Shark Denta объединяет публичный сайт клиники с отдельным CRM-направлением. В кейсе описано подключение SMS-уведомлений через Eskiz.','Shark Denta klinikaning ochiq sayti va alohida CRM yo‘nalishini qamraydi. Keysda Eskiz orqali SMS bildirishnomalari tasvirlangan.','Shark Denta covers the clinic’s public site and a separate CRM initiative. The case describes SMS notifications through Eskiz.'],projects:['shark-denta'],
+  related:{title:["Смежные примеры каталога и записи","Katalog va yozilish bo‘yicha yaqin misollar","Related catalog and appointment examples"],sites:['https://vet-zooplaneta-demo.pages.dev/','https://radiga.pages.dev/']}
+ },
+ {title:['Многоязычные приложения','Ko‘p tilli ilovalar','Multilingual applications'],body:['Русский и узбекский интерфейсы в Anori и Keyllect поддерживают работу с одним ассортиментом на двух языках.','Anori va Keyllect’dagi ruscha va o‘zbekcha interfeyslar bitta assortimentni ikki tilda taqdim etadi.','The Russian and Uzbek interfaces in Anori and Keyllect present the same assortment in two languages.'],projects:['anori','keyllect'],
+  related:{title:["Сайты на русском и узбекском","Ruscha va o‘zbekcha saytlar","Russian and Uzbek websites"],sites:['https://uydizaynerlari.pages.dev/','https://maysa-studio.pages.dev/']}
+ },
+ {title:['Заказы и автоматизация в Telegram','Telegram’da buyurtma va avtomatlashtirish','Telegram orders and automation'],body:['В Keyllect покупатель начинает с каталога и продолжает сценарий заказа в Telegram.','Keyllect’da xaridor katalogdan boshlaydi va buyurtmani Telegram’da davom ettiradi.','In Keyllect, a customer starts in the catalog and carries the order workflow into Telegram.'],projects:['keyllect'],
+  related:{title:["Заказы через Telegram","Telegram orqali buyurtmalar","Ordering through Telegram"],sites:['https://pchelkahoney.pages.dev/','https://naimaamerika.pages.dev/']}
+ },
 ]
 
 export const approach=[

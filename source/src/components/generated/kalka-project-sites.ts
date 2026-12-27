@@ -8,10 +8,10 @@ export const projectSites = [
  {name:"Dora",url:'https://dora-1c5.pages.dev/'},
  {name:"MacOne",url:'https://macone.pages.dev/'},
  {name:"Aishka Home",url:'https://aishkahome.pages.dev/'},
- {name:"Radiga",url:'https://radiga.pages.dev/'},
+ {name:"Ragida",url:'https://radiga.pages.dev/'},
  {name:"Silverium",url:'https://silverium-1mc.pages.dev/'},
  {name:"Carrozzzeria Music",url:'https://carrozzzeriamusic.pages.dev/'},
- {name:"Grant Computers",url:'https://grantcomputers.pages.dev/'},
+ {name:"Grand Computers",url:'https://grantcomputers.pages.dev/'},
  {name:"Naima Amerika",url:'https://naimaamerika.pages.dev/'},
  {name:"Pchelka Honey",url:'https://pchelkahoney.pages.dev/'},
  {name:"Mary Kids",url:'https://marykids-uz.pages.dev/'},
@@ -43,3 +43,5 @@ export const projectSites = [
  {name:"BevHub AI",url:'https://bevhubaisayt.pages.dev/'},
  {name:"BevHub One",url:'https://bevhub-one.pages.dev/'},
 ] as const
+
+export type ProjectSiteUrl=typeof projectSites[number]['url']

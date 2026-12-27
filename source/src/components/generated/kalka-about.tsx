@@ -4,7 +4,9 @@ import {chapters,copy,projects,studio,tr} from './kalka-content'
 import type {Chapter,Locale,Label} from './kalka-content'
 import {education} from './kalka-editorial'
 import {aboutCopy,approach,capabilities,companies,experience,goals,journey,principles,processExamples} from './kalka-about-content'
+import type {ExperienceEvidence} from './kalka-about-content'
 import {allProjectSites,ProjectDirectory} from './kalka-project-directory'
+import {projectSites} from './kalka-project-sites'
 import {StaiPreview} from './kalka-stai-preview'
 import workspace from '../../../assets/about-workspace.webp'
 import './kalka-about.css'
@@ -64,9 +66,16 @@ function EngineeringBlueprint({lang}:{lang:Locale}){
  </div>
 }
 
-function GetProjectLinks({slugs}:{slugs:readonly string[]}){
- const matches=projects.filter(project=>slugs.includes(project.id))
- return <div className="kalka-about-links">{matches.map(project=><a key={project.id} href={'#projects/'+project.id}>{project.name}<Arrow/></a>)}</div>
+function ExperienceLinks({entry,lang}:{entry:ExperienceEvidence;lang:Locale}){
+ const cases=projects.filter(project=>entry.projects.includes(project.id))
+ const sites=projectSites.filter(site=>entry.related.sites.includes(site.url))
+ return <>
+  <div className="kalka-about-links">{cases.map(project=><a key={project.id} href={'#projects/'+project.id}>{project.name}<Arrow/></a>)}</div>
+  <div className="kalka-about-related">
+   <p>{tr(lang,entry.related.title)}</p>
+   <div className="kalka-about-links">{sites.map(site=><a key={site.url} href={site.url} target="_blank" rel="noreferrer">{site.name}<Arrow external/></a>)}</div>
+  </div>
+ </>
 }
 
 function Practice({lang}:{lang:Locale}){
@@ -79,7 +88,7 @@ function Practice({lang}:{lang:Locale}){
   <Disclosures items={capabilities} lang={lang} firstOpen/>
   <a className="kalka-about-inline" href="#skills">{tr(lang,aboutCopy.skills)}<Arrow/></a>
   <h4 className="kalka-about-subhead">{tr(lang,aboutCopy.workTitle)}</h4>
-  <Disclosures items={experience} lang={lang} firstOpen>{index=><GetProjectLinks slugs={experience[index].projects}/>}</Disclosures>
+  <Disclosures items={experience} lang={lang} firstOpen>{index=><ExperienceLinks entry={experience[index]} lang={lang}/>}</Disclosures>
  </>
 }
 
