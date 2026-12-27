@@ -176,3 +176,63 @@
  .draft .kalka-room-work,.kalka-room-work .kalka-work{background:var(--project-paper)}
  .kalka-room-work .kalka-project-copy .kalka-mobile-art{margin:12px 0 16px}
 }
+
+/* The report is a paper exhibit at the entrance and a readable plate inside the studio. */
+.draft-title p{max-width:43ch;text-wrap:pretty}
+.draft .draft-title .kalka-signature{left:auto;right:0;bottom:0;width:clamp(62px,7vw,97px);pointer-events:none}
+.draft-home-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.draft .draft-view-work{background:var(--draft-blue);border-color:var(--draft-blue)}
+.draft .draft-view-work:hover{background:var(--draft-ink);border-color:var(--draft-ink)}
+.draft .draft-explore{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:4px 0;pointer-events:auto;font-size:14px;text-align:left}
+.draft .draft-explore:hover{color:var(--draft-blue)}
+.draft-explore svg{width:16px}
+.draft .draft-featured-frame,.kalka-stai-case-frame{
+ position:relative;display:block;background:var(--draft-white);border:1px solid var(--draft-lines);
+ box-shadow:5px 7px 0 var(--draft-dim);text-align:left;padding:12px
+}
+.draft .draft-featured-frame{
+ position:absolute;top:50%;right:max(var(--kalka-right),12%);z-index:1;
+ width:min(32vw,48svh,470px);transform:translateY(-50%) rotate(-3deg);
+ transition:opacity 350ms var(--draft-ease),transform 450ms var(--draft-ease)
+}
+.draft-featured-frame::before,.kalka-stai-case-frame::before{
+ content:'';position:absolute;z-index:1;top:-10px;left:13%;width:54px;height:17px;
+ background:var(--draft-blue);opacity:.64;transform:rotate(-6deg);pointer-events:none
+}
+.draft-featured-window{display:block;border:1px solid var(--draft-rule-color)}
+.kalka-stai-report{display:block;width:100%;height:auto;aspect-ratio:514/507;background:var(--draft-white)}
+.draft-featured-window img{filter:saturate(.72);transition:filter 350ms var(--draft-ease)}
+.draft-featured-frame:is(:hover,:focus-visible) .draft-featured-window img{filter:none}
+.draft .draft-featured-frame:hover{transform:translateY(-50%) rotate(-1deg)}
+.draft-featured-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 1px 0;color:var(--draft-ink);font-size:14px}
+.draft-featured-caption svg{color:var(--draft-blue)}
+.draft:is(.draft-away,.draft-leaving) .draft-featured-frame{opacity:0;visibility:hidden;pointer-events:none}
+.draft:not(.draft-away) .draft-portal-about{visibility:hidden}
+.kalka-stai-case-frame{align-self:start;width:min(100%,470px);margin:8px auto 20px}
+.kalka-stai-case-frame figcaption{padding:9px 3px 1px;color:var(--draft-muted);font-size:13px}
+.kalka-room-studio .kalka-info .kalka-stai-title{font:800 clamp(25px,3.2vw,46px)/1 var(--draft-display);margin-bottom:10px}
+.kalka-room-studio .kalka-room-details .kalka-orderbook{margin-top:14px}
+@media(max-width:1099px) and (orientation:portrait){
+ .draft .draft-featured-frame{top:calc(85px + var(--kalka-top));right:max(var(--kalka-right),12%);width:min(42vw,33svh,355px);transform:rotate(-3deg)}
+ .draft .draft-featured-frame:hover{transform:rotate(-1deg)}
+}
+@media(max-width:699px) and (orientation:portrait){
+ .draft .draft-featured-frame{top:calc(78px + var(--kalka-top));right:max(var(--kalka-right),11%);width:min(57vw,28svh,260px);padding:7px}
+ .draft-featured-caption{font-size:12px;padding-top:3px}
+ .draft-featured-caption svg{width:16px}
+ .draft-title h1{font-size:clamp(42px,12.5vw,78px)}
+ .draft .draft-title .kalka-signature{top:0;bottom:auto;width:55px}
+ .draft-title p{margin:12px 0;max-width:29ch}
+ .draft-home-actions{gap:2px 10px}
+ .draft .draft-explore{font-size:12px}
+ .kalka-stai-case-frame{margin:22px 0 0;width:min(100%,440px)}
+}
+@media(max-width:699px) and (max-height:650px) and (orientation:portrait){
+ .draft .draft-featured-frame{top:calc(68px + var(--kalka-top));width:min(51vw,24svh)}
+ .draft-title{bottom:calc(77px + var(--kalka-bottom))}
+ .draft-title p{margin:8px 0;font-size:14px}
+ .draft-title .kalka-signature{display:none}
+}
+@media(max-height:500px) and (max-width:1000px) and (orientation:landscape){
+ .draft .draft-featured-frame{right:max(var(--kalka-right),9%);width:min(34vw,51svh)}
+}

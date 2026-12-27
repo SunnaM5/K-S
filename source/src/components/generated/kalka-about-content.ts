@@ -7,7 +7,7 @@ export const aboutCopy={
  location:['Узбекистан','O‘zbekiston','Uzbekistan'],
  experience:['Около двух лет в разработке','Qariyb ikki yil dasturlash tajribasi','About two years in development'],
  roles:['Фулстек-разработчик, специалист по бэкенду','Full-stack dasturchi, backend mutaxassisi','Full-stack developer, backend specialist'],
- leadership:['CEO и ведущий разработчик STAI, основатель BevHub','STAI bosh direktori va yetakchi dasturchisi, BevHub asoschisi','CEO and lead developer of STAI, founder of BevHub'],
+ leadership:['Основатель BevHub','BevHub asoschisi','Founder of BevHub'],
  intro:['Создаю веб-приложения, серверные системы и продукты с ИИ. Беру прикладную задачу бизнеса и довожу её до работающего продукта, от модели данных до интерфейса и запуска.',
  'Veb-ilovalar, server tizimlari va AI mahsulotlarini yarataman. Biznes vazifasini ma’lumotlar modelidan interfeys va ishga tushirishgacha ishlaydigan mahsulotga aylantiraman.',
  'I build web applications, backend systems and AI products. I turn practical business needs into working software, from the data model through to the interface and deployment.'],
@@ -18,6 +18,9 @@ export const aboutCopy={
  companies:['Компании','Kompaniyalar','Companies'],
  growth:['Развитие','Rivojlanish','Growth'],
  workTitle:['Опыт на проектах','Loyihalardagi tajriba','Project experience'],
+ sites:['Все мои сайты','Barcha saytlarim','All my websites'],
+ processExamples:['Как подход выглядит в продуктах','Bu yondashuv mahsulotlarda qanday ko‘rinadi','How the approach shows up in products'],
+ journeyNext:['Чему учусь дальше','Keyin nimalarni o‘rganaman','What I’m learning next'],
  skills:['К выставке навыков','Ko‘nikmalar ko‘rgazmasiga','Explore the skills exhibit'],
  workspace:['Зарисовка рабочего места разработчика','Dasturchi ish joyi eskizi','Developer workspace sketch'],
  steps:['Этапы разработки','Ishlab chiqish bosqichlari','Development stages'],
@@ -28,8 +31,8 @@ export const aboutCopy={
  pending:['Подтверждения о завершении и сертификаты пока не представлены.','Tugatganlik dalillari va sertifikatlar hali taqdim etilmagan.','Completion records and certificates have not been supplied.'],
  learning:['Образование и непрерывное обучение','Ta’lim va uzluksiz o‘qish','Education and continuous learning'],
  future:['Куда развиваюсь','Keyingi maqsadlarim','Where I’m growing'],
- futureIntro:['Это цели дальнейшего обучения и практики.','Bular keyingi o‘qish va amaliyot maqsadlarim.','These are goals for further study and practice.'],
- software:['В разработку STAI','STAI bo‘limiga','Explore STAI'],
+ futureIntro:['Мои ближайшие направления — архитектура бэкенда, автоматизация релизов и надёжность сервисов. В проектах с ИИ хочу лучше оценивать качество результата и обрабатывать сбои на каждом шаге.','Yaqin yo‘nalishlarim — backend arxitekturasi, relizlarni avtomatlashtirish va servislar ishonchliligi. AI loyihalarida natija sifatini yaxshiroq baholash va har bosqichdagi nosozliklarni boshqarishni o‘rganmoqchiman.','My next priorities are backend architecture, release automation and service reliability. In AI projects, I want to improve how I evaluate output quality and recover from failures at each step.'],
+ software:['К кейсу STAI','STAI keysiga','Explore the STAI case'],
  product:['В раздел BevHub','BevHub bo‘limiga','Explore BevHub'],
  companyLink:['Сайт STAI','STAI sayti','STAI website']
 } as const satisfies Record<string,Label>
@@ -45,10 +48,15 @@ export const journey=[
   'Dasturlashni o‘rgana boshladim, frontend va backend texnologiyalarini sinab ko‘rdim. Alohida mashqlardan asta-sekin interfeys, server mantiqi va ma’lumotlar saqlanishini bitta ssenariyga bog‘laydigan to‘liq ilovalarga o‘tdim.',
   'I started learning development and explored frontend and backend tools. I gradually moved from isolated exercises to complete apps, bringing the interface, server logic and data storage together around a working user flow.'
  ]),
+ entry(['Первые прикладные задачи','Ilk amaliy vazifalar','Early practical projects'],[
+  'На сайтах и каталогах я учился доводить интерфейс до реального действия: найти товар, сравнить варианты или перейти к заказу. Дальше появились более сложные сценарии: конфигурация ПК, интеграции и внутренние системы для команд.',
+  'Saytlar va kataloglarda interfeysni amaliy harakatgacha yetkazishni o‘rgandim: mahsulotni topish, variantlarni taqqoslash yoki buyurtmaga o‘tish. Keyin kompyuter yig‘ish, integratsiyalar va jamoalar uchun ichki tizimlar kabi murakkabroq ssenariylar paydo bo‘ldi.',
+  'Building sites and catalogs taught me to carry an interface through to a real action: finding a product, comparing options or placing an order. I went on to build more complex workflows around PC configuration, integrations and internal tools.'
+ ]),
  entry(['Коммерческие продукты','Tijoriy mahsulotlar','Commercial products'],[
-  'Сегодня я работаю над коммерческими веб-приложениями, внутренними бизнес-системами, автоматизацией, внешними интеграциями и продуктами с ИИ. Для меня результат работы — сценарий, которым человек или команда может пользоваться в своей повседневной работе.',
-  'Bugun tijoriy veb-ilovalar, ichki biznes tizimlari, avtomatlashtirish, tashqi integratsiyalar va AI mahsulotlari ustida ishlayman. Ish natijasi — inson yoki jamoa kundalik faoliyatida ishlata oladigan ssenariy.',
-  'Today I work on commercial web apps, internal business systems, automation, integrations and AI products. The result I care about is a workflow that a person or team can actually use in their day-to-day work.'
+  'Сегодня работаю над веб-приложениями, бизнес-системами и автоматизацией. Параллельно развиваю BevHub. В BevHub AI SMM исследую, как превратить описание продукта в задание на создание видео для соцсетей.',
+  'Bugun veb-ilovalar, biznes tizimlari va avtomatlashtirish ustida ishlayman. Shu bilan birga BevHub’ni rivojlantiraman. BevHub AI SMM’da mahsulot tavsifini ijtimoiy tarmoq uchun video topshirig‘iga aylantirishni o‘rganaman.',
+  'Today I work on web applications, business systems and automation while developing BevHub. BevHub AI SMM explores how a product description can become a brief for a social media video.'
  ])
 ]
 
@@ -163,10 +171,23 @@ export const goals=[
 ]
 
 export const companies={
- studio:['В STAI я совмещаю работу CEO и ведущего разработчика. Компания занимается разработкой ПО, а моя роль связывает постановку задачи, технические решения и реализацию. Публичный продукт STAI посвящён аналитической оценке недвижимости.',
- 'STAI’da bosh direktor va yetakchi dasturchi vazifalarini birlashtiraman. Kompaniya dasturiy ta’minot yaratadi, mening ishim esa vazifani belgilash, texnik qaror va amalga oshirishni bog‘laydi. STAI ochiq mahsuloti ko‘chmas mulkni tahliliy baholashga bag‘ishlangan.',
- 'At STAI I combine the roles of CEO and lead developer. STAI is a software development company, and my work connects problem definition, technical decisions and implementation. Its public product focuses on analytical property valuation.'],
+ studio:['STAI Analytics — платформа ООО «HN STAI» для оценки недвижимости в Узбекистане. На публичном сайте показаны отчёт о стоимости объекта, карты рынка и ипотечный калькулятор.',
+ 'STAI Analytics — «HN STAI» MChJ’ning O‘zbekistonda ko‘chmas mulkni baholash platformasi. Ochiq saytda obyekt qiymati hisoboti, bozor xaritalari va ipoteka kalkulyatori ko‘rsatilgan.',
+ 'STAI Analytics is a property valuation platform in Uzbekistan operated by HN STAI LLC. Its public site presents a valuation report, market maps and a mortgage calculator.'],
  bevhub:['Я основал BevHub как направление инструментов на базе ИИ и цифровой автоматизации. Одно его применение — SMM-сценарий, в котором описание продукта становится заданием на генерацию видео. Дальнейшее развитие экосистемы остаётся продуктовым планом.',
  'BevHub’ni AI vositalari va raqamli avtomatlashtirish yo‘nalishi sifatida asosladim. Qo‘llanishlardan biri — mahsulot tavsifi video generatsiyasi vazifasiga aylanadigan SMM ssenariysi. Ekotizimni kengaytirish mahsulot rejasida.',
  'I founded BevHub as an initiative for AI-powered tools and digital automation. One application is a social media workflow that turns a product description into a video generation brief. Expansion of the ecosystem is part of the product plan.']
 } as const satisfies Record<string,Label>
+
+export const processExamples=[
+ entry(['STAI Analytics: от объекта к отчёту','STAI Analytics: obyektdan hisobotgacha','STAI Analytics: from property to report'],[
+  'Публичный пример начинается с параметров жилья. Затем интерфейс показывает диапазон оценки, цену за квадратный метр и распределение цен похожих объектов. Так пользователь может понять, что стоит за итоговой цифрой.',
+  'Ochiq misol uy-joy parametrlaridan boshlanadi. Keyin interfeys baholash oralig‘ini, kvadrat metr narxini va o‘xshash obyektlar narxlari taqsimotini ko‘rsatadi. Bu yakuniy raqamni tushunishga yordam beradi.',
+  'The public example starts with a property’s characteristics. The interface then shows a valuation range, price per square metre and price distribution for comparable properties, so the result has context.'
+ ]),
+ entry(['BevHub: от задачи к сценарию','BevHub: vazifadan ssenariygacha','BevHub: from task to brief'],[
+  'В BevHub AI SMM исходные данные — описание продукта и материалы для ролика. Я рассматриваю подготовку задания, генерацию и проверку результата как отдельные этапы. Так проще уточнить исходные данные и повторить нужный шаг.',
+  'BevHub AI SMM’da dastlabki ma’lumotlar — mahsulot tavsifi va rolik materiallari. Topshiriqni tayyorlash, generatsiya va natijani tekshirishni alohida bosqichlar deb ko‘raman. Shunda ma’lumotni aniqlashtirish va kerakli qadamni takrorlash osonroq.',
+  'BevHub AI SMM starts with the product description and material for a video. I treat briefing, generation and review as separate stages, making it easier to refine the inputs and repeat the relevant step.'
+ ])
+]

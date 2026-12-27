@@ -75,6 +75,15 @@
 .kalka-about-companies h4 {margin:0 0 5px;font:800 clamp(27px,3vw,46px)/1 var(--draft-display);letter-spacing:-.04em;color:var(--draft-blue)}
 .kalka-about-companies p {margin-bottom:3px}
 .kalka-about-study {margin:0;padding:2px 12px 12px 28px;color:var(--draft-muted);font-size:14px;line-height:1.65}
+.kalka-about-directory {margin:0 0 16px;border:1px solid var(--about-line);background:var(--draft-white)}
+.kalka-about-directory > summary {display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 12px;color:var(--draft-blue);font-weight:600}
+.kalka-about-directory > summary span {margin-inline-start:auto;color:var(--draft-muted);font-size:13px;font-weight:500}
+.kalka-about-directory > summary::after {content:'+';margin-left:6px}
+.kalka-about-directory[open] > summary::after {content:'−'}
+.kalka-about-directory .kalka-project-directory {max-width:none;margin:0 12px 12px}
+.kalka-about-directory .kalka-project-directory a {background:var(--draft-white)}
+.draft .kalka-about-next {display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:2px;color:var(--draft-blue);font-size:14px}
+.kalka-about-next:hover {text-decoration:underline}
 @keyframes kalka-about-ink {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes kalka-about-line {from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes kalka-about-sheet {from{opacity:0;transform:translateY(12px) rotate(-2.8deg)}to{opacity:1;transform:rotate(-1.6deg)}}

@@ -5,7 +5,8 @@ import type {Chapter,Locale,Label} from './kalka-content'
 import {archive,cases,company,expandedServices,productVision,skillExhibits,skillLevels,words} from './kalka-editorial'
 import type {Note} from './kalka-editorial'
 import {publicViews} from './kalka-public-views'
-import {projectSites} from './kalka-project-sites'
+import {moreWorks,ProjectDirectory} from './kalka-project-directory'
+import {StaiPreview,staiReportLabel} from './kalka-stai-preview'
 import {AboutBook} from './kalka-about'
 
 export function OutMark(){
@@ -86,26 +87,6 @@ function CaseStudy({lang,projectIndex,art}:{lang:Locale;projectIndex:number;art:
  </article>
 }
 
-const moreWorks=['Другие работы','Boshqa ishlar','More work'] as const
-
-function ProjectDirectory({lang}:{lang:Locale}){
- const [query,setQuery]=useState('')
- const field=useId()
- const term=query.trim().toLowerCase()
- const results=projectSites.filter(({name,url})=>name.toLowerCase().includes(term)||url.includes(term))
- return <section className="kalka-project-directory" aria-label={tr(lang,moreWorks)}>
-  <label htmlFor={field}>{tr(lang,['Поиск по названию или адресу','Nom yoki manzil bo‘yicha qidirish','Search by name or address'])}</label>
-  <input id={field} type="search" value={query} onChange={event=>setQuery(event.currentTarget.value)}/>
-  <p role="status">{tr(lang,['Сайтов в списке','Ro‘yxatdagi saytlar','Sites listed'])} — {results.length}</p>
-  {results.length===0?<p>{tr(lang,['Ничего не найдено. Попробуйте другой запрос.','Hech narsa topilmadi. Boshqa so‘rovni sinab ko‘ring.','No matches. Try another search.'])}</p>:
-   <ul>{results.map(({name,url})=><li key={url}>
-    <a href={url} target="_blank" rel="noreferrer">
-     <span><strong>{name}</strong><small>{new URL(url).hostname}</small></span><OutMark/>
-    </a>
-   </li>)}</ul>}
- </section>
-}
-
 function ProjectGallery({lang,projectIndex,projectArt,onProject}:{lang:Locale;projectIndex:number;projectArt:string[];onProject:(index:number)=>void}){
  const [view,setView]=useState<'exhibits'|'directory'|'archive'>('exhibits')
  const exhibitsTitle=useRef<HTMLButtonElement>(null)
@@ -144,12 +125,20 @@ export default function ChapterRoom({kind,lang,projectIndex,projectArt,roomArt,o
    <p className="kalka-lede">{tr(lang,room.intro)}</p>
    {kind==='skills'&&<SkillExhibition lang={lang}/>}
    {kind==='work'&&<ProjectGallery lang={lang} projectIndex={projectIndex} projectArt={projectArt} onProject={onProject}/>}
-   {kind==='studio'&&<div className="kalka-room-details"><Blueprint lang={lang} flow={lang==='ru'?['Задача','Данные','Продукт']:lang==='uz'?['Vazifa','Ma’lumot','Mahsulot']:['Problem','Data','Product']}/><Notes lang={lang} items={company} firstOpen/><Reference primary url={studio.link} label={tr(lang,copy.website)}/></div>}
+   {kind==='studio'&&<div className="kalka-room-details">
+    <h3 className="kalka-stai-title">{tr(lang,['Что можно проверить','Nimani tekshirish mumkin','What you can check'])}</h3>
+    <p>{tr(lang,['Сравнить объект с похожими предложениями, изучить цены по районам Ташкента и рассчитать ипотеку.','O‘xshash takliflarni solishtirish, Toshkent tumanlari bo‘yicha narxlarni o‘rganish va ipotekani hisoblash.','Compare similar listings, explore prices across Tashkent districts and estimate a mortgage.'])}</p>
+    <Blueprint lang={lang} flow={lang==='ru'?['Объект','Сравнение','Отчёт']:lang==='uz'?['Obyekt','Taqqoslash','Hisobot']:['Property','Comparison','Report']}/>
+    <Reference primary url={studio.link} label={tr(lang,['Смотреть STAI Analytics','STAI Analytics’ni ko‘rish','View STAI Analytics'])}/>
+    <Notes lang={lang} items={company}/>
+   </div>}
    {kind==='bevhub'&&<div className="kalka-room-details"><Blueprint lang={lang} flow={[bevhub.source,bevhub.generation,bevhub.output].map(step=>tr(lang,step))}/><Notes lang={lang} items={productVision} firstOpen/><Reference primary url={projects[5].link} label={tr(lang,copy.website)}/><Reference url={contacts[1].href} label={tr(lang,bevhub.channel)}/><a className="kalka-link" href={bevhubPageUrl}>{tr(lang,['О направлении BevHub','BevHub yo‘nalishi haqida','About BevHub'])}<OutMark/></a></div>}
    {kind==='services'&&<Notes lang={lang} items={expandedServices}/>}
    {kind==='contact'&&<div className="kalka-address">{contacts.map((contact,i)=><a href={contact.href} key={contact.href} target={i===4?undefined:'_blank'} rel={i===4?undefined:'noreferrer'}><span>{tr(lang,contact.title)}</span><strong>{contact.handle}</strong><OutMark/></a>)}</div>}
   </article>
-  {kind!=='work'&&<figure className="kalka-mobile-art kalka-room-photo"><img src={roomArt[kind]} alt="" loading="lazy" decoding="async" width="506" height="506"/></figure>}
+  {kind==='studio'?<figure className="kalka-stai-case-frame">
+   <StaiPreview lang={lang}/><figcaption>{tr(lang,staiReportLabel)}</figcaption>
+  </figure>:kind!=='work'&&<figure className="kalka-mobile-art kalka-room-photo"><img src={roomArt[kind]} alt="" loading="lazy" decoding="async" width="506" height="506"/></figure>}
   {kind==='contact'&&<p className="kalka-continue">{tr(lang,copy.continueHome)}</p>}
  </div>
 }

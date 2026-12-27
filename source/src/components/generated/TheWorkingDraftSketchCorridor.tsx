@@ -5,6 +5,7 @@ import {mountDraft} from './draft-world'
 import type {Draft,Portal,PortalKind,PortalPosition} from './draft-world'
 import {PocketCard,savedLocale,saveLocale,useDevice} from './kalka-device'
 import {BrandIntro,BrandMark,brandCopy} from './sk-brand'
+import {StaiPreview} from './kalka-stai-preview'
 import {bevhubPageUrl,chapters,copy,destinations,homeSeo,locales,projects,sections,tr} from './kalka-content'
 import type {Destination,Locale} from './kalka-content'
 import workArt from '../../../assets/work.webp'
@@ -286,12 +287,14 @@ function SketchCorridor({tv}:{tv:boolean}){
   const dialog=listDialog.current
   if(dialog&&!dialog.open&&!transitionPending.current)dialog.showModal()
  }
+ function openDestination(kind:PortalKind,source?:HTMLElement){
+  open(engine.current?.destination(kind)??{kind,index:0},source)
+ }
  function selectIndex(destination:Destination){
   if(!listDialog.current?.open)return
   listDialog.current.close()
   if(destination==='home'){resetToHome();return}
-  const portal=engine.current?.destination(destination)??{kind:destination,index:0}
-  open(portal,listSource.current??undefined)
+  openDestination(destination,listSource.current??undefined)
  }
  function changeProject(index:number){
   chosenRef.current=index
@@ -388,7 +391,6 @@ function SketchCorridor({tv}:{tv:boolean}){
  },[tv])
  const focused=section??progress??'home'
  const step=destinations.indexOf(focused)+1
- const [companyLead,companyTail]=t(copy.companies).split('BevHub')
  return <div className="js"><div className={'draft'+(away?' draft-away':'')+(leaving?' draft-leaving':'')} ref={stage} lang={lang} data-mode={tv?'tv':undefined} data-renderer={fallback?'directory':'canvas2d'} onKeyDown={remote}>
   <canvas className="draft-scene" ref={canvas} role="region" tabIndex={fallback?-1:0} aria-hidden={fallback||undefined} aria-label={t(copy.keyboard)} onPointerDown={mouseDown} onPointerMove={mouseMove} onPointerUp={mouseUp} onPointerCancel={mouseCancel} onLostPointerCapture={mouseCancel} onPointerLeave={()=>engine.current?.hover(null)} onKeyDown={event=>{
    if(tv)return
@@ -417,8 +419,11 @@ function SketchCorridor({tv}:{tv:boolean}){
    <div className="draft-rule" aria-hidden="true"/>
    <h1><span>{t(copy.first)}</span>{' '}<span>{t(copy.last)}</span></h1>
    <BrandMark className="kalka-signature" appearance="signature"/>
-   <p>{t(copy.role)}<small>{companyLead}<a className="draft-company-link" href={bevhubPageUrl}>BevHub</a>{companyTail}</small></p>
-   <button type="button" className="draft-enter" onClick={()=>enter(4.3)}>{t(copy.enter)}<Mark icon="down"/></button>
+   <p>{t(copy.homeWork)}<small>{t(['Основатель','Asoschisi:','Founder of'])}{' '}<a className="draft-company-link" href={bevhubPageUrl}>BevHub</a></small></p>
+   <div className="draft-home-actions">
+    <button type="button" className="draft-enter draft-view-work" onClick={event=>openDestination('work',event.currentTarget)}>{t(copy.viewWork)}<Mark icon="arrow"/></button>
+    <button type="button" className="draft-explore" onClick={()=>enter(4.3)}>{t(copy.enter)}<Mark icon="down"/></button>
+   </div>
   </main>
 
   <div className="draft-portal-labels">
@@ -430,6 +435,11 @@ function SketchCorridor({tv}:{tv:boolean}){
     {title(portal.kind)}<Mark icon="arrow"/>
    </button>)}
   </div>
+
+  <button type="button" className="draft-featured-frame" onClick={event=>openDestination('studio',event.currentTarget)} aria-label={t(['Открыть кейс STAI Analytics','STAI Analytics keysini ochish','Open the STAI Analytics case study'])}>
+   <span className="draft-featured-window"><StaiPreview lang={lang}/></span>
+   <span className="draft-featured-caption"><strong>STAI Analytics</strong><Mark icon="arrow"/></span>
+  </button>
 
   <footer className="draft-footer">
    <button type="button" className="draft-scroll" onClick={()=>enter(5.6)}><Mark icon="down"/><span className="draft-desktop-help">{t(tv?copy.remote:fallback?copy.fallbackNext:copy.scroll)}</span><span className="draft-touch-help">{t(copy.swipe)}</span></button>

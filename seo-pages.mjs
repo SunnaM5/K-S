@@ -23,8 +23,8 @@ export function profiles(base,{projects,studio,contacts}){
  const graph=[
   {'@type':'WebSite','@id':site+'#website',url:site,name:'S|K — Sunnat Kasimov',publisher:{'@id':profile}},
   {'@type':'ProfilePage','@id':site+'#profile',url:site,name:'S|K — Sunnat Kasimov',mainEntity:{'@id':profile},isPartOf:{'@id':site+'#website'},mentions:[{'@id':company},{'@id':brand},...projects.map(project=>({'@id':project.link}))]},
-  {'@type':'Person','@id':profile,name:'Sunnat Kasimov',alternateName:'Суннат Касимов',url:site,jobTitle:'Full-Stack Developer and Backend Specialist',homeLocation:{'@type':'Country',name:'Uzbekistan'},worksFor:{'@id':company},sameAs:[contacts[0].href,contacts[2].href]},
-  {'@type':'Organization','@id':company,name:'STAI',url:studio.link,founder:{'@id':profile}},
+  {'@type':'Person','@id':profile,name:'Sunnat Kasimov',alternateName:'Суннат Касимов',url:site,jobTitle:'Full-Stack Developer and Backend Specialist',homeLocation:{'@type':'Country',name:'Uzbekistan'},sameAs:[contacts[0].href,contacts[2].href]},
+  {'@type':'Organization','@id':company,name:'STAI',legalName:'HN STAI MCHJ',url:studio.link},
   {'@type':'Brand','@id':brand,name:'BevHub',url:url(base,'bevhub/'),sameAs:[contacts[1].href,contacts[3].href]},
   ...projects.map(project=>({'@type':'WebSite','@id':project.link,url:project.link,name:project.name,description:project.desc[0]}))
  ]

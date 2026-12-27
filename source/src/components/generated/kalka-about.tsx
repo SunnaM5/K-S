@@ -1,9 +1,11 @@
-import {useId,useState} from 'react'
+import {useId,useRef,useState} from 'react'
 import type {ReactNode} from 'react'
 import {chapters,copy,projects,studio,tr} from './kalka-content'
 import type {Chapter,Locale,Label} from './kalka-content'
 import {education} from './kalka-editorial'
-import {aboutCopy,approach,capabilities,companies,experience,goals,journey,principles} from './kalka-about-content'
+import {aboutCopy,approach,capabilities,companies,experience,goals,journey,principles,processExamples} from './kalka-about-content'
+import {allProjectSites,ProjectDirectory} from './kalka-project-directory'
+import {StaiPreview} from './kalka-stai-preview'
 import workspace from '../../../assets/about-workspace.webp'
 import './kalka-about.css'
 
@@ -19,7 +21,8 @@ function MarginalSketch({stage}:{stage:number}){
  const lines=[
   'M18 40c-5-9-1-19 9-22 14-6 25 6 21 17-2 6-8 10-9 16H26l-1-6-7-5Zm8 16h13m-11 5h9M33 8v5M10 17l5 4m37-4-4 4M7 34h6m43 0h6M30 47l-3-14 6 4 5-4-3 14',
   'm8 24 25-14 24 15-24 15L8 24Zm0 11 25 15 24-14M8 45l25 15 24-15M33 39v21M4 23l29-17 28 17M14 26l19-11 19 11',
-  'M11 16h44v28H11zM6 49h53v5H6zM17 22h32v16H17zM23 30l5 4-5 4m10 0h9M11 12H6v8m49-8h5v8M9 59h45'
+  'M11 16h44v28H11zM6 49h53v5H6zM17 22h32v16H17zM23 30l5 4-5 4m10 0h9M11 12H6v8m49-8h5v8M9 59h45',
+  'M12 53h44M20 53V38h7v15m6 0V28h7v25m6 0V15h7v38M9 32l13-11 8 3L47 9m-8 0h8v8'
  ]
  return <svg className="kalka-about-sketch" viewBox="0 0 66 66" fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path pathLength="1" d={lines[stage]}/></svg>
 }
@@ -69,10 +72,27 @@ function GetProjectLinks({slugs}:{slugs:readonly string[]}){
 function Practice({lang}:{lang:Locale}){
  return <>
   <h3>{tr(lang,aboutCopy.practice)}</h3>
+  <details className="kalka-about-directory">
+   <summary>{tr(lang,aboutCopy.sites)} <span>{allProjectSites.length}</span></summary>
+   <ProjectDirectory lang={lang} label={aboutCopy.sites} sites={allProjectSites}/>
+  </details>
   <Disclosures items={capabilities} lang={lang} firstOpen/>
   <a className="kalka-about-inline" href="#skills">{tr(lang,aboutCopy.skills)}<Arrow/></a>
   <h4 className="kalka-about-subhead">{tr(lang,aboutCopy.workTitle)}</h4>
   <Disclosures items={experience} lang={lang} firstOpen>{index=><GetProjectLinks slugs={experience[index].projects}/>}</Disclosures>
+ </>
+}
+
+function Process({lang}:{lang:Locale}){
+ return <>
+  <h3>{tr(lang,aboutCopy.process)}</h3>
+  <EngineeringBlueprint lang={lang}/>
+  <h4 className="kalka-about-subhead">{tr(lang,aboutCopy.processExamples)}</h4>
+  <Disclosures items={processExamples} lang={lang} firstOpen>{index=>
+   <a className="kalka-about-inline" href={index===0?'#stai':'#bevhub'}>{tr(lang,index===0?aboutCopy.software:aboutCopy.product)}<Arrow/></a>
+  }</Disclosures>
+  <h4 className="kalka-about-subhead">{tr(lang,aboutCopy.principles)}</h4>
+  <Disclosures items={principles} lang={lang} firstOpen/>
  </>
 }
 
@@ -81,7 +101,7 @@ function Companies({lang,roomArt}:{lang:Locale;roomArt:Record<Chapter,string>}){
   <h3>{tr(lang,aboutCopy.companies)}</h3>
   <div className="kalka-about-companies">
    <article>
-    <img src={roomArt.studio} alt="" width="630" height="630" loading="lazy" decoding="async"/>
+    <StaiPreview lang={lang}/>
     <div><h4>STAI</h4><p>{tr(lang,companies.studio)}</p>
      <div className="kalka-about-links"><a href="#stai">{tr(lang,aboutCopy.software)}<Arrow/></a><a href={studio.link} target="_blank" rel="noreferrer">{tr(lang,aboutCopy.companyLink)}<Arrow external/></a></div>
     </div>
@@ -112,6 +132,7 @@ function Growth({lang}:{lang:Locale}){
 }
 
 export function AboutBook({lang,roomArt}:{lang:Locale;roomArt:Record<Chapter,string>}){
+ const growthTab=useRef<HTMLButtonElement>(null)
  const [leaf,setLeaf]=useState<Leaf>(()=>{
   const saved=history.state?.aboutLeaf
   return leaves.includes(saved)?saved:'journey'
@@ -134,11 +155,11 @@ export function AboutBook({lang,roomArt}:{lang:Locale;roomArt:Record<Chapter,str
    <figcaption>{t(aboutCopy.workspace)}</figcaption>
   </figure>
   <div className="kalka-about-chapter">
-   <nav aria-label={t(aboutCopy.contents)}>{leaves.map(value=><button type="button" key={value} aria-pressed={leaf===value} onClick={()=>selectLeaf(value)}>{t(aboutCopy[value])}</button>)}</nav>
+   <nav aria-label={t(aboutCopy.contents)}>{leaves.map(value=><button ref={value==='growth'?growthTab:undefined} type="button" key={value} aria-pressed={leaf===value} onClick={()=>selectLeaf(value)}>{t(aboutCopy[value])}</button>)}</nav>
    <div className="kalka-about-leaf" key={leaf}>
-    {leaf==='journey'&&<><h3>{t(aboutCopy.journey)}</h3><Timeline lang={lang}/></>}
+    {leaf==='journey'&&<><h3>{t(aboutCopy.journey)}</h3><Timeline lang={lang}/><button type="button" className="kalka-about-next" onClick={()=>{selectLeaf('growth');growthTab.current?.focus()}}>{t(aboutCopy.journeyNext)}<Arrow/></button></>}
     {leaf==='practice'&&<Practice lang={lang}/>}
-    {leaf==='process'&&<><h3>{t(aboutCopy.process)}</h3><EngineeringBlueprint lang={lang}/><h4 className="kalka-about-subhead">{t(aboutCopy.principles)}</h4><Disclosures items={principles} lang={lang} firstOpen/></>}
+    {leaf==='process'&&<Process lang={lang}/>}
     {leaf==='companies'&&<Companies lang={lang} roomArt={roomArt}/>}
     {leaf==='growth'&&<Growth lang={lang}/>}
    </div>
