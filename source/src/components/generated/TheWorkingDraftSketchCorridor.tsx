@@ -5,7 +5,7 @@ import {mountDraft} from './draft-world'
 import type {Draft,Portal,PortalKind,PortalPosition} from './draft-world'
 import {PocketCard,savedLocale,saveLocale,useDevice} from './kalka-device'
 import {BrandIntro,BrandMark,brandCopy} from './sk-brand'
-import {chapters,copy,destinations,homeSeo,locales,projects,sections,tr} from './kalka-content'
+import {bevhubPageUrl,chapters,copy,destinations,homeSeo,locales,projects,sections,tr} from './kalka-content'
 import type {Destination,Locale} from './kalka-content'
 import workArt from '../../../assets/work.webp'
 import studioArt from '../../../assets/studio.webp'
@@ -417,7 +417,7 @@ function SketchCorridor({tv}:{tv:boolean}){
    <div className="draft-rule" aria-hidden="true"/>
    <h1><span>{t(copy.first)}</span>{' '}<span>{t(copy.last)}</span></h1>
    <BrandMark className="kalka-signature" appearance="signature"/>
-   <p>{t(copy.role)}<small>{companyLead}<a className="draft-company-link" href="/bevhub/">BevHub</a>{companyTail}</small></p>
+   <p>{t(copy.role)}<small>{companyLead}<a className="draft-company-link" href={bevhubPageUrl}>BevHub</a>{companyTail}</small></p>
    <button type="button" className="draft-enter" onClick={()=>enter(4.3)}>{t(copy.enter)}<Mark icon="down"/></button>
   </main>
 

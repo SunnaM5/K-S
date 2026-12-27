@@ -73,6 +73,16 @@
 .kalka-project-copy{background:var(--draft-paper)}
 .kalka-project-copy h3{font:800 clamp(28px,3.8vw,56px)/.98 var(--draft-display);letter-spacing:-.035em;color:var(--kalka-ink)}
 .kalka-project-copy p,.kalka-skill-drawer p{margin:8px 0 12px}
+.kalka-project-directory{max-width:560px}
+.kalka-project-directory label,.kalka-project-directory p{display:block;margin:12px 0 6px;font-size:13px;color:var(--draft-muted)}
+.kalka-project-directory input{display:block;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--draft-rule-color);background:var(--draft-paper);color:var(--draft-ink);font:inherit}
+.kalka-project-directory ul{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--draft-rule-color)}
+.kalka-project-directory a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 12px;border-bottom:1px solid var(--draft-rule-color);background:var(--draft-bar);color:var(--draft-ink);text-decoration:none}
+.kalka-project-directory a:hover{color:var(--kalka-ink);background:var(--draft-paper)}
+.kalka-project-directory :is(input,a):focus-visible{outline:2px solid var(--draft-blue);outline-offset:-2px}
+.kalka-project-directory a span{min-width:0;overflow-wrap:anywhere}
+.kalka-project-directory a small{display:block;color:var(--draft-muted);font-size:12px}
+.kalka-project-directory a svg{flex:none;color:var(--kalka-ink)}
 .kalka-tint-blue{--kalka-ink:var(--draft-blue)}
 .kalka-tint-red{--kalka-ink:var(--draft-red)}
 .kalka-tint-green{--kalka-ink:var(--kalka-green)}

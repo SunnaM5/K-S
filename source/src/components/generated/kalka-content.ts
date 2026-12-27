@@ -7,6 +7,7 @@ export const destinations=['home',...sections] as const
 export type Destination=typeof destinations[number]
 export type Label=readonly [string,string,string]
 export const tr=(locale:Locale,text:Label)=>text[locales.indexOf(locale)]
+export const bevhubPageUrl=globalThis.location?.protocol==='file:'?'https://bevhub.dpdns.org/bevhub/':'/bevhub/'
 export const copy={
  fallback:['Доступны все разделы через указатель','Barcha bo‘limlar yo‘lko‘rsatkichda ochiq','All sections are available through the index'],
  fallbackNext:['Следующий раздел','Keyingi bo‘lim','Next section'],
@@ -48,7 +49,7 @@ export const homeSeo={
 export const chapters={
  about:{title:['Обо мне','Men haqimda','About'],ink:'blue',intro:['Пишу серверную логику и создаю веб-приложения целиком, от модели данных до интерфейса.','Server mantiqini yozaman va veb-ilovalarni ma’lumotlar modelidan interfeysgacha yarataman.','I write backend logic and build web applications from the data model through to the interface.']},
  skills:{title:['Навыки','Ko‘nikmalar','Skills'],ink:'red',intro:['Откройте секцию стенда, чтобы изучить инструменты и задачи, для которых я их использую.','Asboblar va ular bilan bajaradigan vazifalarimni ko‘rish uchun stend bo‘limini oching.','Open any part of the exhibit to see the tools I use and the work they support.']},
- work:{title:['Проекты','Loyihalar','Projects'],ink:'blue',intro:['Шесть проектов в отдельных иллюстрированных экспозициях.','Alohida illyustratsiyalar bilan namoyish etilgan oltita loyiha.','Six projects, each with its own illustrated exhibit.']},
+ work:{title:['Проекты','Loyihalar','Projects'],ink:'blue',intro:['Иллюстрированные кейсы и каталог сайтов.','Illyustratsiyali keyslar va saytlar katalogi.','Illustrated case studies and a directory of sites.']},
  studio:{title:['STAI','STAI','STAI'],ink:'red',intro:['STAI — компания по разработке ПО. Я её основатель, CEO и ведущий разработчик.','STAI — dasturiy ta’minot ishlab chiqish kompaniyasi. Men uning asoschisi, bosh direktori va yetakchi dasturchisiman.','STAI is a software development company. I’m its founder, CEO and lead developer.']},
  bevhub:{title:['BevHub','BevHub','BevHub'],ink:'blue',intro:['BevHub — моё продуктовое направление в области искусственного интеллекта.','BevHub — mening sun’iy intellektga yo‘naltirilgan mahsulot yo‘nalishim.','BevHub is my product initiative in artificial intelligence.']},
  services:{title:['Услуги','Xizmatlar','Services'],ink:'blue',intro:['Разработка веб-продуктов, интеграции и запуск. Выберите задачу, чтобы раскрыть подробности.','Veb-mahsulotlar yaratish, integratsiyalar va ishga tushirish. Batafsil ko‘rish uchun vazifani tanlang.','Web product development, integration and deployment. Select a service for details.']},

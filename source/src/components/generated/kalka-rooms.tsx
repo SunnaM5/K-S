@@ -1,10 +1,11 @@
 
 import {useId,useRef,useState} from 'react'
-import {bevhub,chapters,contacts,copy,projects,studio,tr} from './kalka-content'
+import {bevhub,bevhubPageUrl,chapters,contacts,copy,projects,studio,tr} from './kalka-content'
 import type {Chapter,Locale,Label} from './kalka-content'
 import {archive,cases,company,expandedServices,productVision,skillExhibits,skillLevels,words} from './kalka-editorial'
 import type {Note} from './kalka-editorial'
 import {publicViews} from './kalka-public-views'
+import {projectSites} from './kalka-project-sites'
 import {AboutBook} from './kalka-about'
 
 export function OutMark(){
@@ -85,22 +86,43 @@ function CaseStudy({lang,projectIndex,art}:{lang:Locale;projectIndex:number;art:
  </article>
 }
 
+const moreWorks=['Другие работы','Boshqa ishlar','More work'] as const
+
+function ProjectDirectory({lang}:{lang:Locale}){
+ const [query,setQuery]=useState('')
+ const field=useId()
+ const term=query.trim().toLowerCase()
+ const results=projectSites.filter(({name,url})=>name.toLowerCase().includes(term)||url.includes(term))
+ return <section className="kalka-project-directory" aria-label={tr(lang,moreWorks)}>
+  <label htmlFor={field}>{tr(lang,['Поиск по названию или адресу','Nom yoki manzil bo‘yicha qidirish','Search by name or address'])}</label>
+  <input id={field} type="search" value={query} onChange={event=>setQuery(event.currentTarget.value)}/>
+  <p role="status">{tr(lang,['Сайтов в списке','Ro‘yxatdagi saytlar','Sites listed'])} — {results.length}</p>
+  {results.length===0?<p>{tr(lang,['Ничего не найдено. Попробуйте другой запрос.','Hech narsa topilmadi. Boshqa so‘rovni sinab ko‘ring.','No matches. Try another search.'])}</p>:
+   <ul>{results.map(({name,url})=><li key={url}>
+    <a href={url} target="_blank" rel="noreferrer">
+     <span><strong>{name}</strong><small>{new URL(url).hostname}</small></span><OutMark/>
+    </a>
+   </li>)}</ul>}
+ </section>
+}
+
 function ProjectGallery({lang,projectIndex,projectArt,onProject}:{lang:Locale;projectIndex:number;projectArt:string[];onProject:(index:number)=>void}){
- const [showArchive,setShowArchive]=useState(false)
+ const [view,setView]=useState<'exhibits'|'directory'|'archive'>('exhibits')
  const exhibitsTitle=useRef<HTMLButtonElement>(null)
  return <>
   <div className="kalka-case-tabs kalka-gallery-tabs">
-   <button ref={exhibitsTitle} type="button" aria-pressed={!showArchive} onClick={()=>setShowArchive(false)}>{tr(lang,copy.projectList)}</button>
-   <button type="button" aria-pressed={showArchive} onClick={()=>setShowArchive(true)}>{tr(lang,words.archive)}</button>
+   <button ref={exhibitsTitle} type="button" aria-pressed={view==='exhibits'} onClick={()=>setView('exhibits')}>{tr(lang,copy.projectList)}</button>
+   <button type="button" aria-pressed={view==='directory'} onClick={()=>setView('directory')}>{tr(lang,moreWorks)}</button>
+   <button type="button" aria-pressed={view==='archive'} onClick={()=>setView('archive')}>{tr(lang,words.archive)}</button>
   </div>
-  {showArchive?<section className="kalka-orderbook kalka-archive" aria-label={tr(lang,words.archive)}>{archive.map(entry=>{
+  {view==='directory'?<ProjectDirectory lang={lang}/>:view==='archive'?<section className="kalka-orderbook kalka-archive" aria-label={tr(lang,words.archive)}>{archive.map(entry=>{
    const index='caseId' in entry?projects.findIndex(project=>project.id===entry.caseId):-1
    return <details name="kalka-archive" key={entry.name}>
     <summary>{entry.name}</summary>
     {'body' in entry&&entry.body&&<p>{tr(lang,entry.body)}</p>}
     <p>{tr(lang,words.archiveStatus)}</p>
     {index>=0&&<button type="button" className="kalka-archive-open" onClick={()=>{
-     onProject(index);setShowArchive(false);exhibitsTitle.current?.focus()
+     onProject(index);setView('exhibits');exhibitsTitle.current?.focus()
     }}>{projects[index].name}<OutMark/></button>}
    </details>
   })}</section>:<>
@@ -123,7 +145,7 @@ export default function ChapterRoom({kind,lang,projectIndex,projectArt,roomArt,o
    {kind==='skills'&&<SkillExhibition lang={lang}/>}
    {kind==='work'&&<ProjectGallery lang={lang} projectIndex={projectIndex} projectArt={projectArt} onProject={onProject}/>}
    {kind==='studio'&&<div className="kalka-room-details"><Blueprint lang={lang} flow={lang==='ru'?['Задача','Данные','Продукт']:lang==='uz'?['Vazifa','Ma’lumot','Mahsulot']:['Problem','Data','Product']}/><Notes lang={lang} items={company} firstOpen/><Reference primary url={studio.link} label={tr(lang,copy.website)}/></div>}
-   {kind==='bevhub'&&<div className="kalka-room-details"><Blueprint lang={lang} flow={[bevhub.source,bevhub.generation,bevhub.output].map(step=>tr(lang,step))}/><Notes lang={lang} items={productVision} firstOpen/><Reference primary url={projects[5].link} label={tr(lang,copy.website)}/><Reference url={contacts[1].href} label={tr(lang,bevhub.channel)}/><a className="kalka-link" href="/bevhub/">{tr(lang,['О направлении BevHub','BevHub yo‘nalishi haqida','About BevHub'])}<OutMark/></a></div>}
+   {kind==='bevhub'&&<div className="kalka-room-details"><Blueprint lang={lang} flow={[bevhub.source,bevhub.generation,bevhub.output].map(step=>tr(lang,step))}/><Notes lang={lang} items={productVision} firstOpen/><Reference primary url={projects[5].link} label={tr(lang,copy.website)}/><Reference url={contacts[1].href} label={tr(lang,bevhub.channel)}/><a className="kalka-link" href={bevhubPageUrl}>{tr(lang,['О направлении BevHub','BevHub yo‘nalishi haqida','About BevHub'])}<OutMark/></a></div>}
    {kind==='services'&&<Notes lang={lang} items={expandedServices}/>}
    {kind==='contact'&&<div className="kalka-address">{contacts.map((contact,i)=><a href={contact.href} key={contact.href} target={i===4?undefined:'_blank'} rel={i===4?undefined:'noreferrer'}><span>{tr(lang,contact.title)}</span><strong>{contact.handle}</strong><OutMark/></a>)}</div>}
   </article>
